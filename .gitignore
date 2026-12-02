@@ -1,0 +1,6 @@
+# reference and test videos stay local
+skill-vidoes/
+test-render/
+*.mp4
+*.webm
+*.mov

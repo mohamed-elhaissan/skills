@@ -1,0 +1,821 @@
+{
+ "global_": {
+  "shot_length": {
+   "n": 952,
+   "median": 1.1,
+   "p25": 0.24,
+   "p75": 2.13
+  },
+  "cut_offset": {
+   "n": 1014,
+   "median": -0.02,
+   "p25": -0.09,
+   "p75": 0.06
+  },
+  "cuts_in_pause": 268,
+  "cuts_mid_speech": 746,
+  "hero_onset_offset": {
+   "n": 758,
+   "median": -0.007,
+   "p25": -0.067,
+   "p75": 0.06
+  },
+  "small_onset_offset": {
+   "n": 1421,
+   "median": -0.013,
+   "p25": -0.067,
+   "p75": 0.047
+  },
+  "words_per_shot": {
+   "n": 1037,
+   "median": 3.0,
+   "p25": 1.0,
+   "p75": 7.0
+  },
+  "note": "offsets in seconds = event time minus nearest word start; onset detector fires ~1-2 frames into a fade, so true start is ~0.03-0.06s earlier"
+ },
+ "per_video": {
+  "V01": {
+   "dur": 58.32,
+   "fps": 29.97,
+   "cuts": 43,
+   "cuts_per_min": 44.2,
+   "asl": 1.33,
+   "median_shot": 1.15,
+   "words": 209,
+   "wpm": 215,
+   "cut_offset_to_nearest_word_start": {
+    "n": 43,
+    "median": -0.04,
+    "p25": -0.09,
+    "p75": 0.075
+   },
+   "words_per_shot": {
+    "n": 44,
+    "median": 4.0,
+    "p25": 0.0,
+    "p75": 7.0
+   },
+   "hero_onset_offset": {
+    "n": 18,
+    "median": 0.04,
+    "p25": -0.046,
+    "p75": 0.099
+   },
+   "small_onset_offset": {
+    "n": 46,
+    "median": 0.002,
+    "p25": -0.065,
+    "p75": 0.047
+   }
+  },
+  "V02": {
+   "dur": 110.0,
+   "fps": 30.0,
+   "cuts": 113,
+   "cuts_per_min": 61.6,
+   "asl": 0.96,
+   "median_shot": 0.5,
+   "words": 317,
+   "wpm": 173,
+   "cut_offset_to_nearest_word_start": {
+    "n": 113,
+    "median": -0.03,
+    "p25": -0.12,
+    "p75": 0.06
+   },
+   "words_per_shot": {
+    "n": 114,
+    "median": 1.0,
+    "p25": 0.0,
+    "p75": 4.0
+   },
+   "hero_onset_offset": {
+    "n": 42,
+    "median": 0.024,
+    "p25": -0.06,
+    "p75": 0.098
+   },
+   "small_onset_offset": {
+    "n": 72,
+    "median": 0.007,
+    "p25": -0.053,
+    "p75": 0.09
+   }
+  },
+  "V03": {
+   "dur": 110.7,
+   "fps": 30.0,
+   "cuts": 115,
+   "cuts_per_min": 62.3,
+   "asl": 0.95,
+   "median_shot": 0.66,
+   "words": 342,
+   "wpm": 185,
+   "cut_offset_to_nearest_word_start": {
+    "n": 115,
+    "median": 0.01,
+    "p25": -0.085,
+    "p75": 0.07
+   },
+   "words_per_shot": {
+    "n": 116,
+    "median": 2.0,
+    "p25": 0.0,
+    "p75": 4.25
+   },
+   "hero_onset_offset": {
+    "n": 93,
+    "median": 0.027,
+    "p25": -0.067,
+    "p75": 0.073
+   },
+   "small_onset_offset": {
+    "n": 73,
+    "median": 0.013,
+    "p25": -0.067,
+    "p75": 0.087
+   }
+  },
+  "V04": {
+   "dur": 90.09,
+   "fps": 23.976,
+   "cuts": 68,
+   "cuts_per_min": 45.3,
+   "asl": 1.98,
+   "median_shot": 0.75,
+   "words": 258,
+   "wpm": 172,
+   "cut_offset_to_nearest_word_start": {
+    "n": 68,
+    "median": 0.09,
+    "p25": -0.012,
+    "p75": 0.365
+   },
+   "words_per_shot": {
+    "n": 69,
+    "median": 0.0,
+    "p25": 0.0,
+    "p75": 3.0
+   },
+   "hero_onset_offset": {
+    "n": 4,
+    "median": -0.035,
+    "p25": -0.101,
+    "p75": -0.008
+   },
+   "small_onset_offset": {
+    "n": 118,
+    "median": -0.012,
+    "p25": -0.064,
+    "p75": 0.044
+   }
+  },
+  "V05": {
+   "dur": 100.18,
+   "fps": 23.976,
+   "cuts": 66,
+   "cuts_per_min": 39.5,
+   "asl": 1.69,
+   "median_shot": 1.29,
+   "words": 355,
+   "wpm": 213,
+   "cut_offset_to_nearest_word_start": {
+    "n": 66,
+    "median": -0.05,
+    "p25": -0.108,
+    "p75": 0.047
+   },
+   "words_per_shot": {
+    "n": 67,
+    "median": 4.0,
+    "p25": 1.0,
+    "p75": 8.0
+   },
+   "hero_onset_offset": {
+    "n": 92,
+    "median": -0.031,
+    "p25": -0.073,
+    "p75": 0.022
+   },
+   "small_onset_offset": {
+    "n": 140,
+    "median": -0.029,
+    "p25": -0.06,
+    "p75": 0.008
+   }
+  },
+  "V06": {
+   "dur": 52.24,
+   "fps": 25.0,
+   "cuts": 26,
+   "cuts_per_min": 29.9,
+   "asl": 1.93,
+   "median_shot": 1.56,
+   "words": 155,
+   "wpm": 178,
+   "cut_offset_to_nearest_word_start": {
+    "n": 26,
+    "median": -0.04,
+    "p25": -0.12,
+    "p75": 0.04
+   },
+   "words_per_shot": {
+    "n": 27,
+    "median": 5.0,
+    "p25": 0.0,
+    "p75": 8.0
+   },
+   "hero_onset_offset": {
+    "n": 7,
+    "median": 0.04,
+    "p25": -0.03,
+    "p75": 1.94
+   },
+   "small_onset_offset": {
+    "n": 8,
+    "median": 0.04,
+    "p25": -0.01,
+    "p75": 0.075
+   }
+  },
+  "V07": {
+   "dur": 66.84,
+   "fps": 25.0,
+   "cuts": 36,
+   "cuts_per_min": 32.3,
+   "asl": 1.86,
+   "median_shot": 1.56,
+   "words": 176,
+   "wpm": 158,
+   "cut_offset_to_nearest_word_start": {
+    "n": 36,
+    "median": -0.03,
+    "p25": -0.14,
+    "p75": 0.08
+   },
+   "words_per_shot": {
+    "n": 37,
+    "median": 3.0,
+    "p25": 0.0,
+    "p75": 8.0
+   },
+   "hero_onset_offset": {
+    "n": 12,
+    "median": 0.11,
+    "p25": -0.0,
+    "p75": 0.19
+   },
+   "small_onset_offset": {
+    "n": 13,
+    "median": -0.06,
+    "p25": -0.14,
+    "p75": 0.02
+   }
+  },
+  "V08": {
+   "dur": 57.38,
+   "fps": 24.0,
+   "cuts": 8,
+   "cuts_per_min": 8.4,
+   "asl": 6.38,
+   "median_shot": 2.21,
+   "words": 179,
+   "wpm": 187,
+   "cut_offset_to_nearest_word_start": {
+    "n": 8,
+    "median": 0.005,
+    "p25": -0.077,
+    "p75": 0.15
+   },
+   "words_per_shot": {
+    "n": 9,
+    "median": 4.0,
+    "p25": 0.0,
+    "p75": 41.0
+   },
+   "hero_onset_offset": {
+    "n": 84,
+    "median": -0.019,
+    "p25": -0.059,
+    "p75": 0.032
+   },
+   "small_onset_offset": {
+    "n": 15,
+    "median": 0.033,
+    "p25": -0.042,
+    "p75": 0.194
+   }
+  },
+  "V09": {
+   "dur": 69.04,
+   "fps": 29.97,
+   "cuts": 28,
+   "cuts_per_min": 24.3,
+   "asl": 2.38,
+   "median_shot": 1.57,
+   "words": 277,
+   "wpm": 241,
+   "cut_offset_to_nearest_word_start": {
+    "n": 28,
+    "median": -0.035,
+    "p25": -0.11,
+    "p75": 0.01
+   },
+   "words_per_shot": {
+    "n": 29,
+    "median": 7.0,
+    "p25": 4.0,
+    "p75": 12.0
+   },
+   "hero_onset_offset": {
+    "n": 50,
+    "median": 0.014,
+    "p25": -0.03,
+    "p75": 0.068
+   },
+   "small_onset_offset": {
+    "n": 65,
+    "median": -0.016,
+    "p25": -0.107,
+    "p75": 0.04
+   }
+  },
+  "V10": {
+   "dur": 103.13,
+   "fps": 30.0,
+   "cuts": 45,
+   "cuts_per_min": 26.2,
+   "asl": 2.24,
+   "median_shot": 1.73,
+   "words": 386,
+   "wpm": 225,
+   "cut_offset_to_nearest_word_start": {
+    "n": 45,
+    "median": -0.02,
+    "p25": -0.09,
+    "p75": 0.05
+   },
+   "words_per_shot": {
+    "n": 46,
+    "median": 6.5,
+    "p25": 3.25,
+    "p75": 11.75
+   },
+   "hero_onset_offset": {
+    "n": 48,
+    "median": -0.003,
+    "p25": -0.073,
+    "p75": 0.055
+   },
+   "small_onset_offset": {
+    "n": 83,
+    "median": 0.0,
+    "p25": -0.044,
+    "p75": 0.064
+   }
+  },
+  "V11": {
+   "dur": 91.03,
+   "fps": 30.0,
+   "cuts": 30,
+   "cuts_per_min": 19.8,
+   "asl": 2.94,
+   "median_shot": 2.27,
+   "words": 319,
+   "wpm": 210,
+   "cut_offset_to_nearest_word_start": {
+    "n": 30,
+    "median": -0.02,
+    "p25": -0.083,
+    "p75": 0.018
+   },
+   "words_per_shot": {
+    "n": 31,
+    "median": 7.0,
+    "p25": 5.0,
+    "p75": 13.5
+   },
+   "hero_onset_offset": {
+    "n": 41,
+    "median": -0.027,
+    "p25": -0.073,
+    "p75": 0.04
+   },
+   "small_onset_offset": {
+    "n": 52,
+    "median": -0.043,
+    "p25": -0.08,
+    "p75": 0.029
+   }
+  },
+  "V12": {
+   "dur": 60.47,
+   "fps": 30.0,
+   "cuts": 19,
+   "cuts_per_min": 18.9,
+   "asl": 3.02,
+   "median_shot": 2.5,
+   "words": 225,
+   "wpm": 223,
+   "cut_offset_to_nearest_word_start": {
+    "n": 19,
+    "median": -0.02,
+    "p25": -0.13,
+    "p75": 0.04
+   },
+   "words_per_shot": {
+    "n": 20,
+    "median": 10.0,
+    "p25": 5.75,
+    "p75": 16.25
+   },
+   "hero_onset_offset": {
+    "n": 38,
+    "median": -0.036,
+    "p25": -0.093,
+    "p75": 0.033
+   },
+   "small_onset_offset": {
+    "n": 61,
+    "median": -0.007,
+    "p25": -0.053,
+    "p75": 0.04
+   }
+  },
+  "V13": {
+   "dur": 52.3,
+   "fps": 30.0,
+   "cuts": 24,
+   "cuts_per_min": 27.5,
+   "asl": 2.09,
+   "median_shot": 1.93,
+   "words": 213,
+   "wpm": 244,
+   "cut_offset_to_nearest_word_start": {
+    "n": 24,
+    "median": -0.06,
+    "p25": -0.09,
+    "p75": -0.007
+   },
+   "words_per_shot": {
+    "n": 25,
+    "median": 7.0,
+    "p25": 1.0,
+    "p75": 12.0
+   },
+   "hero_onset_offset": {
+    "n": 56,
+    "median": -0.016,
+    "p25": -0.067,
+    "p75": 0.06
+   },
+   "small_onset_offset": {
+    "n": 73,
+    "median": 0.013,
+    "p25": -0.047,
+    "p75": 0.047
+   }
+  },
+  "V14": {
+   "dur": 40.87,
+   "fps": 29.97,
+   "cuts": 82,
+   "cuts_per_min": 120.4,
+   "asl": 0.68,
+   "median_shot": 0.46,
+   "words": 147,
+   "wpm": 216,
+   "cut_offset_to_nearest_word_start": {
+    "n": 82,
+    "median": 0.025,
+    "p25": -0.057,
+    "p75": 0.127
+   },
+   "words_per_shot": {
+    "n": 83,
+    "median": 1.0,
+    "p25": 0.0,
+    "p75": 3.0
+   },
+   "hero_onset_offset": {
+    "n": 19,
+    "median": -0.038,
+    "p25": -0.116,
+    "p75": 0.099
+   },
+   "small_onset_offset": {
+    "n": 20,
+    "median": 0.068,
+    "p25": 0.033,
+    "p75": 0.158
+   }
+  },
+  "V15": {
+   "dur": 44.6,
+   "fps": 30.0,
+   "cuts": 26,
+   "cuts_per_min": 35.0,
+   "asl": 1.65,
+   "median_shot": 1.17,
+   "words": 192,
+   "wpm": 258,
+   "cut_offset_to_nearest_word_start": {
+    "n": 26,
+    "median": -0.035,
+    "p25": -0.088,
+    "p75": -0.003
+   },
+   "words_per_shot": {
+    "n": 27,
+    "median": 5.0,
+    "p25": 1.5,
+    "p75": 10.5
+   },
+   "hero_onset_offset": {
+    "n": 13,
+    "median": 0.0,
+    "p25": -0.073,
+    "p75": 0.08
+   },
+   "small_onset_offset": {
+    "n": 73,
+    "median": -0.027,
+    "p25": -0.073,
+    "p75": 0.04
+   }
+  },
+  "V16": {
+   "dur": 89.73,
+   "fps": 30.0,
+   "cuts": 48,
+   "cuts_per_min": 32.1,
+   "asl": 2.48,
+   "median_shot": 1.56,
+   "words": 328,
+   "wpm": 219,
+   "cut_offset_to_nearest_word_start": {
+    "n": 48,
+    "median": -0.06,
+    "p25": -0.133,
+    "p75": 0.013
+   },
+   "words_per_shot": {
+    "n": 49,
+    "median": 4.0,
+    "p25": 0.0,
+    "p75": 7.0
+   },
+   "hero_onset_offset": {
+    "n": 21,
+    "median": 0.02,
+    "p25": -0.02,
+    "p75": 0.053
+   },
+   "small_onset_offset": {
+    "n": 158,
+    "median": -0.02,
+    "p25": -0.06,
+    "p75": 0.045
+   }
+  },
+  "V17": {
+   "dur": 43.3,
+   "fps": 30.0,
+   "cuts": 47,
+   "cuts_per_min": 65.1,
+   "asl": 0.94,
+   "median_shot": 0.54,
+   "words": 170,
+   "wpm": 236,
+   "cut_offset_to_nearest_word_start": {
+    "n": 47,
+    "median": -0.03,
+    "p25": -0.085,
+    "p75": 0.03
+   },
+   "words_per_shot": {
+    "n": 48,
+    "median": 2.5,
+    "p25": 0.75,
+    "p75": 6.0
+   },
+   "hero_onset_offset": {
+    "n": 16,
+    "median": 0.007,
+    "p25": -0.04,
+    "p75": 0.023
+   },
+   "small_onset_offset": {
+    "n": 36,
+    "median": -0.016,
+    "p25": -0.062,
+    "p75": 0.033
+   }
+  },
+  "V18": {
+   "dur": 53.53,
+   "fps": 30.0,
+   "cuts": 37,
+   "cuts_per_min": 41.5,
+   "asl": 1.41,
+   "median_shot": 1.17,
+   "words": 191,
+   "wpm": 214,
+   "cut_offset_to_nearest_word_start": {
+    "n": 37,
+    "median": -0.04,
+    "p25": -0.07,
+    "p75": 0.01
+   },
+   "words_per_shot": {
+    "n": 38,
+    "median": 4.5,
+    "p25": 1.0,
+    "p75": 8.0
+   },
+   "hero_onset_offset": {
+    "n": 42,
+    "median": 0.024,
+    "p25": -0.043,
+    "p75": 0.078
+   },
+   "small_onset_offset": {
+    "n": 64,
+    "median": 0.007,
+    "p25": -0.067,
+    "p75": 0.08
+   }
+  },
+  "V19": {
+   "dur": 18.03,
+   "fps": 30.0,
+   "cuts": 14,
+   "cuts_per_min": 46.6,
+   "asl": 1.29,
+   "median_shot": 0.83,
+   "words": 80,
+   "wpm": 266,
+   "cut_offset_to_nearest_word_start": {
+    "n": 14,
+    "median": -0.08,
+    "p25": -0.107,
+    "p75": -0.017
+   },
+   "words_per_shot": {
+    "n": 15,
+    "median": 3.0,
+    "p25": 3.0,
+    "p75": 6.5
+   },
+   "hero_onset_offset": {
+    "n": 12,
+    "median": -0.047,
+    "p25": -0.07,
+    "p75": 0.007
+   },
+   "small_onset_offset": {
+    "n": 23,
+    "median": 0.0,
+    "p25": -0.06,
+    "p75": 0.06
+   }
+  },
+  "V20": {
+   "dur": 44.33,
+   "fps": 30.0,
+   "cuts": 31,
+   "cuts_per_min": 42.0,
+   "asl": 1.39,
+   "median_shot": 1.38,
+   "words": 164,
+   "wpm": 222,
+   "cut_offset_to_nearest_word_start": {
+    "n": 31,
+    "median": -0.03,
+    "p25": -0.075,
+    "p75": 0.05
+   },
+   "words_per_shot": {
+    "n": 32,
+    "median": 4.5,
+    "p25": 3.0,
+    "p75": 7.0
+   },
+   "hero_onset_offset": {
+    "n": 11,
+    "median": 0.013,
+    "p25": -0.034,
+    "p75": 0.064
+   },
+   "small_onset_offset": {
+    "n": 60,
+    "median": -0.02,
+    "p25": -0.075,
+    "p75": 0.069
+   }
+  },
+  "V21": {
+   "dur": 41.43,
+   "fps": 30.0,
+   "cuts": 15,
+   "cuts_per_min": 21.7,
+   "asl": 2.59,
+   "median_shot": 1.55,
+   "words": 151,
+   "wpm": 219,
+   "cut_offset_to_nearest_word_start": {
+    "n": 15,
+    "median": -0.01,
+    "p25": -0.055,
+    "p75": 0.025
+   },
+   "words_per_shot": {
+    "n": 16,
+    "median": 5.5,
+    "p25": 4.75,
+    "p75": 10.25
+   },
+   "hero_onset_offset": {
+    "n": 7,
+    "median": -0.033,
+    "p25": -0.053,
+    "p75": 0.086
+   },
+   "small_onset_offset": {
+    "n": 24,
+    "median": -0.023,
+    "p25": -0.069,
+    "p75": 0.034
+   }
+  },
+  "V22": {
+   "dur": 72.5,
+   "fps": 30.0,
+   "cuts": 48,
+   "cuts_per_min": 39.7,
+   "asl": 1.95,
+   "median_shot": 1.63,
+   "words": 241,
+   "wpm": 199,
+   "cut_offset_to_nearest_word_start": {
+    "n": 48,
+    "median": -0.035,
+    "p25": -0.13,
+    "p75": 0.03
+   },
+   "words_per_shot": {
+    "n": 49,
+    "median": 3.0,
+    "p25": 0.0,
+    "p75": 9.0
+   },
+   "hero_onset_offset": {
+    "n": 26,
+    "median": 0.02,
+    "p25": -0.062,
+    "p75": 0.067
+   },
+   "small_onset_offset": {
+    "n": 97,
+    "median": -0.033,
+    "p25": -0.067,
+    "p75": 0.047
+   }
+  },
+  "V23": {
+   "dur": 53.8,
+   "fps": 30.0,
+   "cuts": 45,
+   "cuts_per_min": 50.2,
+   "asl": 1.17,
+   "median_shot": 1.0,
+   "words": 223,
+   "wpm": 249,
+   "cut_offset_to_nearest_word_start": {
+    "n": 45,
+    "median": -0.03,
+    "p25": -0.09,
+    "p75": 0.05
+   },
+   "words_per_shot": {
+    "n": 46,
+    "median": 4.5,
+    "p25": 1.0,
+    "p75": 7.0
+   },
+   "hero_onset_offset": {
+    "n": 6,
+    "median": 0.02,
+    "p25": -0.057,
+    "p75": 0.047
+   },
+   "small_onset_offset": {
+    "n": 47,
+    "median": -0.027,
+    "p25": -0.076,
+    "p75": 0.047
+   }
+  }
+ }
+}
