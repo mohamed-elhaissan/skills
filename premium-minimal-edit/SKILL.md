@@ -1,6 +1,6 @@
 ---
 name: premium-minimal-edit
-description: Edit or plan vertical talking-head / voice-over reels (Instagram Reels, TikTok, Shorts) in a clean, premium, minimal style — word-by-word kinetic captions with one hero word per phrase (heavy grotesk, italic serif, or electric-blue box), a single electric-blue accent on black / off-white, literal real-footage b-roll, textured frames, short ease-out reveals and hard cuts. Use when the user wants a new video edited "in this style", asks for a caption/animation timeline from a transcript, or wants an editor's spec for a podcast clip or explainer reel.
+description: Edit or plan vertical reels (Instagram Reels, TikTok, Shorts) in a clean, premium, minimal style. It covers talking-head and voice-over clips, and narrated promo reels for a business built from its own photos. The look is word-by-word kinetic captions with one hero word per phrase (italic serif by default, heavy grotesk, or a colour box), one accent colour (electric blue or the client's brand colour), literal pictures, a faint clean grain, short ease-out reveals and hard cuts. It ships a Remotion renderer (assets/reel-kit) with 20 scene types and location stamps, an AI-voice aligner and a stills checker. Use when the user wants a new video edited "in this style", a promo, ad or portfolio reel for a client or business, a caption/animation timeline from a transcript, or an editor's spec for a podcast clip or explainer reel.
 ---
 
 # Premium Minimal Edit — style guide
@@ -9,13 +9,21 @@ Derived from frame-by-frame analysis of 23 reference reels. Measured evidence:
 - `references/timing.md`: when things appear relative to the spoken words.
 - `references/design.md`: type, colour, layout, textures and frame recipes.
 - `references/animation.md`: every animation, with durations, easing and per-frame values.
+- `references/scenes.md`: the 20 scene types the renderer can draw, with their fields and when to use each.
 - `research/`: per-video transcripts, frame-by-frame breakdowns, stats and the video index.
+- `assets/reel-kit/`: the Remotion renderer, with three example edits. See "The renderer" below.
 
 The new videos will have a different speaker, script and topic. These rules are content-independent: they key off word **roles** (set-up word, hero word, key term, noun you can show), not specific words.
 
+There are two kinds of video:
+- **Talking head or voice-over.** A speaker's clip or a recorded voice, transcribed. This is what the reference reels are.
+- **Promo reel for a business.** There's no speaker and no transcript, only the client's own photos. You write the script from their website and an AI narrator reads it. See "Promo reel for a business" below.
+
+The user's feedback overrides the references. Where they differ, rules 6, 9 and 12 and the "Sound" section follow what the user asked for on real edits: the test edits, and the Victoria Holmquist promo (2026-12-03).
+
 ## The look in one paragraph
 
-A calm speaker on a dark (or bright, high-key) set. Captions build word by word on the speaker's chest. Small white grotesk words lead into **one big word per phrase**, and that word is set in a contrasting voice (heavy grotesk, bold italic serif, or white on an electric-blue box), locked tight under the small line. One electric blue is the only colour. Each showable phrase gets dimmed **real footage of exactly that thing** (the storm, the flooded street, the river). Pivot lines become flat blue or off-white type cards with grain; explanations become thin-line diagrams on the same black or white canvas. Everything arrives fast (0–9 frames) with a smooth deceleration, sits perfectly still, and leaves by a hard cut. Frames are 60–90 % empty.
+A calm speaker on a dark (or bright, high-key) set. Captions build word by word on the speaker's chest. Small white grotesk words lead into **one big word per phrase**, and that word is set in a contrasting voice (bold italic serif by default, heavy grotesk for contrast, or white on an accent box), locked tight under the small line. One accent is the only colour: electric blue, or a client's brand colour. Each showable phrase gets dimmed **real footage of exactly that thing** (the storm, the flooded street, the river). Pivot lines become flat blue or off-white type cards with grain; explanations become thin-line diagrams on the same black or white canvas. Everything arrives fast (0–9 frames) with a smooth deceleration, sits perfectly still, and leaves by a hard cut. Frames are 60–90 % empty.
 
 ## The 12 rules
 
@@ -28,6 +36,9 @@ A calm speaker on a dark (or bright, high-key) set. Captions build word by word 
    - Never use decorative shapes (orbs, rings, curves) or a loosely related painting to fill a line. The user rejected both as meaningless.
    - Use paintings only when no footage can show the idea (history, philosophy, an abstract feeling) or when the user asks for them.
    - Use 2D graphics only when they literally diagram the claim: a number counting up, a chart rising, a timeline.
+   - **For a client promo, use the client's own photos of their own work.** Never use stock for their work: a stock room isn't the client's room.
+   - **Show every place that's named.** Use a photo of that place. If the photo doesn't read as that city, add a location stamp. On the Holmquist reel, "Nobu in Marrakech" over a generic dining room didn't read as Marrakech until a stamp named it.
+   - **Give every beat its own move.** A still photo with words on top is the fallback, not the default. The user called that look "boring". Pick from the scene types in `references/scenes.md`, and don't use the same move twice in a row.
 
 **Design** (`references/design.md`)
 5. **Two tiers**:
@@ -35,23 +46,36 @@ A calm speaker on a dark (or bright, high-key) set. Captions build word by word 
    - Hero: 2.5–3.5× larger, word width 45–65 % of the frame, lowercase as spoken, tracking −2 to −4 %.
    - The small line sits *inside* the hero's ascender zone (0 to −20 px leading). Tail words go under the hero, right-aligned.
 6. **Three hero voices, rotated:**
-   - heavy grotesk (default)
-   - bold italic high-contrast serif (emotional or abstract words)
-   - white text on a square-cornered electric-blue box (the key term or a name)
+   - **Bold italic high-contrast serif (Playfair Display Italic): the default.** The user wants it for hero words, and called a lone heavy-grotesk hero ("Hotels.") bad on the Holmquist reel.
+   - Heavy grotesk: for contrast only, at most one hero in four. Never put it on a word that stands alone on screen.
+   - White text on a square-cornered accent-colour box: the key term or a name.
 
-   Emphasis inside small lines = bold weight or blue colour, never size.
+   Emphasis inside small lines = bold weight or the accent colour, never size.
 7. **One accent colour.** Electric blue **#0A4CF5** (range #004CFF–#1369FA) is used for boxes, cards, strokes and blue text. The rest is white #FFFFFF, near-black #060614, off-white #FAF8FC, ink #111111. Footage is graded muted, dimmed, or B/W so the white type reads.
+   - **For a client promo, use the brand's palette instead.** Take it from their site. In the kit, a `Theme` sets accent, light, dark, black, paper, ink and the photo grade. For example, Holmquist uses terracotta, espresso and cream.
+   - It's still one accent, used the same way.
 8. **Placement**:
    - Captions centred on the chest, 45–70 % from top (pick one band per video).
    - The top ~40 % stays clean for the face; never use the bottom 15 %.
    - During full-screen graphics, captions move to the top 5–25 %.
    - No outlines, no caption boxes, no heavy shadows.
-9. **Texture everywhere; never a flat fill.** A whole-frame texture layer sits over the picture *and* the type, on every frame:
-   - fine film grain (~16 %, refreshed on twos)
-   - coarse grain (~8 %)
-   - a soft vignette (edges ~45 % darker)
+9. **Clean texture: never a flat fill, never dirty.** One whole-frame layer sits over the picture *and* the type, on every frame:
+   - one fine monochrome grain, faint (~10 % opacity), refreshed on twos
+   - a soft vignette (edges ~30 % darker)
 
-   The blue is never a flat colour. Blue boxes and blue cards get a light-to-dark gradient (#3D74FF → #0A4CF5 → #0737C0) plus printed-ink grain and soft mottling. Off-white gets paper grain. Footage gets the same grade and grain, so every clip sits in one look.
+   This is `texture: 'clean'` in the kit, and **it's the default. Set it on every edit.**
+   - The references are heavier: 16 % fine grain, 8 % coarse grain and a 45 % vignette. The kit's film look (`texture: 'film'`) also adds dust, hairs, paper fibre and a light leak.
+   - The user called both "not clean" on the Holmquist reel. Use them only if the user asks for a film look by name.
+   - If the user asks for more texture that still reads clean, use `texture: 'grain'`: a stronger, slightly larger fine grain that moves every frame and a soft matte, still with no dust. Render with `--crf 15`, or the grain is lost to compression.
+   - **For graphic scenes, use `texture: 'paper'`** (Holmquist v5). On v4 the user said the texture still wasn't like the references. Their flat cards are printed paper, photographed: a still mottle and uneven light under the type, with fine grain moving on top (per-pixel noise alone reads as video static). `'paper'` puts a baked paper sheet (`PaperTex`) under cream pages, dark grounds and the blueprint, and keeps photos to grain only. No dust, hairs or leaks.
+
+   **No glows, and no blurred photos behind type.** On Holmquist v3 the user called every glow (on "feel", on "25", on the client names) "so AI", and disliked the blurred photo behind the prints and the client names. Emphasis is colour (the accent), size or position. A scene with type gets a clean ground: the cream page, a lit table, or the photo itself.
+
+   Colour boxes and cards are never a flat colour:
+   - a light-to-dark gradient: #3D74FF → #0A4CF5 → #0737C0, or the brand colour's own `light` and `dark`
+   - faint ink grain
+
+   Off-white gets faint paper grain. Footage and photos get the same grade, so every shot sits in one look.
 
 **Animation** (`references/animation.md`)
 10. **All text rises from the bottom; no exits. This is a fixed house rule. Never slide text in from the right, left or top, and don't offer it as an option.**
@@ -61,7 +85,11 @@ A calm speaker on a dark (or bright, high-key) set. Captions build word by word 
 
     Use expo ease-out `cubic-bezier(0.16, 1, 0.3, 1)` for every move. Text moves straight up only, never more than 60 px, and never moves again once it has landed.
 11. **Signature accent: the blue marker-box wipe.** A thin vertical bar becomes full height in 1 frame, then sweeps right over **9–12 fr** with expo ease-out. Letters it passes turn white. It leads or trails the word by ~3 fr.
-12. **Plain hard cuts between scenes, always.** No flashes, light leaks, whooshes or other transition effects by default. The user rejected them on the test edit ("so bad"). Only if the user asks for a transition by name, these are what the references used, at most 2–6 per video at topic changes:
+12. **Plain hard cuts between scenes, always.** No flashes, light leaks, whooshes or other transition effects by default. The user rejected them on the test edit ("so bad").
+
+    A camera scene is different: a photo burst, prints landing or a viewfinder. Its short flash and shutter belong to the scene and aren't a transition. The user liked them on the Holmquist reel.
+
+    Only if the user asks for a transition by name, these are what the references used, at most 2–6 per video at topic changes:
     - light leak, 4 fr
     - white flash, 2–6 fr
     - invert flash, 4 fr
@@ -71,24 +99,54 @@ A calm speaker on a dark (or bright, high-key) set. Captions build word by word 
 
 ## Workflow for a new video
 
-1. **Transcribe** with word timestamps (Whisper `word_timestamps=True`).
+0. **Get the brief** (Round 0 below) before anything else. Half of the Holmquist reel's cost was rework that the brief would have prevented. The user wanted 30 s or more and a script that said who she is, and nobody asked up front.
+1. **Get the words, with timestamps.**
+   - **Talking head or voice-over:** transcribe with Whisper (`word_timestamps=True`).
+   - **Promo reel:** write the script and get it approved as text. Then generate the voice and time it with the kit's `scripts/align-voice.mjs`. See "Promo reel for a business".
 2. **Phrase it**: split at pauses ≥ 0.12 s or punctuation, with at most 6 words per group.
-3. **Cast every group**: mark the hero word and its voice (grotesk / serif / box). Mark showable nouns for b-roll, pivot lines for type cards, and explanations for diagrams. This is a *proposal*; the user decides in step 3b.
+3. **Cast every group**: mark the hero word and its voice (serif / grotesk / box). Mark showable nouns for b-roll, pivot lines for type cards, and explanations for diagrams. This is a *proposal*; the user decides in step 3b.
 3b. **Ask the user** (see "Ask before you build" below): style questions first, then the scenes. Apply the answers to the timeline.
 4. **Build the timeline** (rules 1–4): word in-points, hero −3 fr, group out-points, cuts, punch-ins every 2–4 sentences.
-5. **Style it** (rules 5–9): pick one caption band and one accent blue for the whole video. The text entrance is fixed: everything rises from the bottom (rule 10).
+5. **Style it** (rules 5–9): pick one caption band and one accent colour for the whole video, and set `texture: 'clean'`. The text entrance is fixed: everything rises from the bottom (rule 10).
 6. **Animate** (rules 10–12) with the values in `references/animation.md` §7 (easing table).
+6b. **Check stills before the full render.**
+   - Render one frame per scene with `npm run stills -- <Composition> <dir> <frame…>`. It bundles once, so this takes seconds where a full render takes minutes.
+   - Look at every frame. Check for clipped text, a caption over a face, a seal or label off the edge, or a sketch too faint to read. Fix these first.
 7. **QA checklist**:
+
+   **Captions and design**
    - Every group has exactly one hero.
    - No hero is a function word.
+   - Heroes are italic serif unless there's a reason, and no grotesk word stands alone on screen.
    - No text moves after it lands.
-   - No colour other than the blue.
+   - No colour other than the one accent (the blue or the brand's).
    - Every frame is ≥ 60 % empty.
    - Captions never cover the face or the bottom 15 %.
-   - Every scene change is a plain hard cut (no flash or transition effect unless the user asked).
-   - Mute test passes: every b-roll shot shows what is being said (rule 4b).
-   - Texture layer is on; no flat blue anywhere.
-   - No sound effects unless the user asked for them.
+   - `texture: 'clean'` is set (or `'grain'` if the user asked for more texture), and no colour card is a flat fill.
+   - No glows, and no blurred photo behind type.
+
+   **Pictures**
+   - Every scene change is a plain hard cut. Camera scenes keep their own flash; any other flash or transition only if the user asked.
+   - Mute test passes: every shot shows what is being said (rule 4b).
+   - Every place the script names is shown, or stamped.
+   - Every beat has its own move, and no two neighbouring scenes use the same scene type.
+
+   **Sound**
+   - No whooshes or risers. Camera sounds go only on camera scenes, and any hit only with the user's OK.
+   - The mix peaks at −1 dBFS or lower. Measure it with `ffmpeg -i out/<name>.mp4 -af volumedetect -f null -` and read `max_volume`. Remotion ships ffmpeg in `node_modules/@remotion/compositor-<platform>/`. If it's too high, lower `gain`.
+   - The music licence covers client work (see "Sound").
+
+   **Promo reels**
+   - The reel runs 30 s or longer.
+   - It says who, what, for whom and where.
+   - It ends with the website on screen.
+
+   **Process**
+   - Stills of every scene were checked before the full render (step 6b).
+8. **Deliver at once.** Send the video file to the user the moment the render finishes, before any polishing. On the Holmquist reel the user had to ask where the video was. Then:
+   - Give the path and length.
+   - Say what's not checked yet.
+   - For a client, remind them that the client approves the reel before it's posted.
 
 ## Ask before you build
 
@@ -96,15 +154,31 @@ The user directs the edit. You propose and they choose. Use the AskUserQuestion 
 - Up to 4 questions per call, 2–4 options per question.
 - Put your recommendation first, labelled "(Recommended)".
 - Every question must stand on its own: quote the scene's words and time, because the user may see only the question dialog.
-- Never render before the style questions and the scenes are settled.
+- Never render before the brief, the style questions and the scenes are settled.
+
+### Round 0: the brief (once per video)
+
+Fill in this one-page brief from what the user already said and from the client's site, then confirm it in one AskUserQuestion call. Ask only about the lines you couldn't fill.
+
+| Line | Default when the user doesn't say |
+|---|---|
+| **Length** | talking head: the clip's length · promo: **30–45 s** (the user called 22 s "too short") |
+| **Who and what** (promo) | who the client is, what they do, for whom, and where, in facts from their own site. A promo has to inform. Slogans alone ("hello, home, expensive, let's shape your next space") were rejected. |
+| **Proof** (promo) | named clients, years in business, places they've worked |
+| **Places to show** | every place the script names (rule 4b) |
+| **Call to action** | the last line, with the website or handle spelled out on screen |
+| **Voice** | the speaker's own audio · promo: an AI narrator from a stock voice, never a clone of the client's voice |
+| **Sound** | music bed, no whooshes, and camera sounds only on camera scenes (see "Sound") |
+| **Formats** | 9:16 only, unless the user asks for 1:1 or 16:9 as well |
+| **Who approves** | for a client, the client approves the reel (their name, photos and the AI voice) before it's posted |
 
 ### Round 1: style (once per video, one call)
 
 | Question | Options (recommended first) |
 |---|---|
 | How fast should it feel? | **Calm premium**: 1.5–2.5 s shots, long talking-head stretches · **Punchy**: 0.8–1.5 s shots, more b-roll |
-| Main picture between b-roll? | **Real person**: the speaker's footage · **Dark canvas**: voice-over essay look · **Bright paper cards** |
-| Accent colour? | **Electric blue #0A4CF5** · Brand colour (user types it in Other) |
+| Main picture between b-roll? | **Real person**: the speaker's footage · **Dark canvas**: voice-over essay look · **Bright paper cards** · for a promo, **the client's own photos** (recommended there) |
+| Accent colour? | **Electric blue #0A4CF5** · Brand colour (user types it in Other). For a client promo, recommend the brand palette taken from their site. |
 | Music? | 2–3 named tracks · No music (see "Sound") |
 
 Don't ask about the text entrance: it always rises from the bottom (rule 10).
@@ -119,8 +193,8 @@ First ask *how* they want to decide (one question):
 
 | Question | Options (recommended first, adapted to the words) |
 |---|---|
-| What picture for this scene? | **Real footage of exactly what's said**: name the clip you found, e.g. "lightning storm over Colorado, night" · **The speaker** on camera · **Data graphic**, only if the line has a number or trend · **Painting**, only for history or abstract ideas |
-| Which word is the hero, and in what style? | your pick, e.g. **"father", heavy sans** · the same word in italic serif · another word in a blue box |
+| What picture for this scene? | **Real footage of exactly what's said**: name the clip you found, e.g. "lightning storm over Colorado, night" · **The speaker** on camera · **Data graphic**, only if the line has a number or trend · **Painting**, only for history or abstract ideas. For a promo, offer **a scene type with the client's photo or facts**, e.g. "a line of 25 dots, one per year, the camera riding it". |
+| Which word is the hero, and in what style? | your pick, e.g. **"father", italic serif** · the same word in heavy sans · another word in an accent box |
 
 **Option previews.** When the tool supports `preview`, show the option's look in a short text mock, e.g. `[painting: father & son, dimmed]  is seeing his / FATHER ←`. When a choice is hard to imagine, render 1–2 stills of the options (`npx remotion still … --frame=N`) and show them before asking.
 
@@ -135,10 +209,61 @@ First ask *how* they want to decide (one question):
 | **Real person** | the speaker's own footage (talking head, punch-in reframes), or stock video of people from Pexels/Pixabay | captions sit on the chest band; never cover the face. Add a caption bed (the lower frame falls off to ~70 % near-black from 40 % height down) so white type reads on light or busy clothes. 16:9 footage: reframe to 9:16 on the face; if the source cuts to a wide shot whose face is too small to reframe, cover that stretch with b-roll instead |
 | **Data graphic** | code-drawn on the near-black canvas, only when it literally diagrams the line (a number counting up, a rising chart, a timeline). The old `orb` / `ring` / `path` motifs are decoration: don't use them to illustrate a sentence | captions move to the top 5–25 % so the graphic owns the centre |
 | **Type card** | flat blue (white text) or off-white (black text, blue serif hero) with grain | for pivot lines and punchlines; 1–2.5 s |
+| **Camera scenes** | `montage` (photo burst), `prints` (instant photos landing), `camera` (viewfinder and snaps) | hooks, lists of work, the call to action; shutter sounds allowed |
+| **Fact scenes** | `timeline` (a line of dots per year, camera on its tip), `route` (dot map, line flying between places), `clients` (a page of names, each with a print of the place), `blueprint` (floor plan drawing on, then the photo), `swatches` (material board from their photos) | years, origin and training, named clients, process, materials |
+| **Moving stills** | `strips` (triptych), `image` with `rack: true` (focus pull) or `still: true` (no move, hard cuts), `pan` (slow dolly, not on calm lines) | three related things, close-ups, calm lines |
+| **Location stamp** | `stamps` on the edit: the city blurs in letter by letter | every place the script names |
+
+Fields, timings and examples for each are in `references/scenes.md`.
 
 ### Text entrance: always from the bottom
 
 This is not a choice. Every word (hero, small words, boxed hero, card text) rises straight up into place, with the values in rule 10. Don't ask the user about direction, and don't mix in slides from the side or top, pops, or drops.
+
+## Promo reel for a business
+
+A narrated reel that says who a business is and what it does, built from the client's own photos. The worked example is the Holmquist reel in `assets/reel-kit/src/holmquist.ts`: 41 s, 26 phrases, 79 words.
+
+**Script.** Write it, and get it approved as text before generating any voice.
+- **Length:** 30–45 s, which is 70–90 words at a calm narrator's pace (about 2 words a second).
+- **Order that worked:**
+  1. Hook: a contrast line, 2–3 s.
+  2. Who: name, origin, training, base, years in business.
+  3. What: the kinds of work.
+  4. Proof: named clients.
+  5. Where: places they've worked.
+  6. How: process and craft.
+  7. Payoff.
+  8. Name and call to action.
+- **Facts only from the client's own site or profiles.** Never invent a number, client or award.
+- **One fact per short phrase.** The narrator pauses between phrases, so each fact gets its own beat and its own scene.
+
+**Voice**
+- **Use a stock AI narrator.** Holmquist used Higgsfield Seed Audio 1.5, voice "Maeve". Never clone the client's voice or fake their face.
+- **Generate 2–3 takes of the approved script.** A 40 s take costs about 2.8 Higgsfield credits. Pick one by ear and keep the others.
+- **Time the take:**
+  1. Put the phrases in a text file, one per line.
+  2. Run `npm run voice -- <take under public/> <phrases.txt> src/<client>_words.ts`.
+
+  The aligner finds the pauses between phrases (no speech recognition), so the take must pause after every phrase. If it reports fewer speech segments than phrases, two phrases ran together: generate that take again.
+- **Swapping takes:** re-run the aligner on the other file. Every cut and caption keys off word indices, so the edit follows the new timing.
+
+**Pictures**
+- **Collect the client's own project photos** from their site, and keep the file names readable (`nobu-hotel-hab.jpg`). List them in `Sheet.tsx` and render the `Sheet` composition to see them all at once before you cast.
+- **Cast a scene type for every fact.** On Holmquist v4:
+  - a line of 25 dots for "25 years"
+  - a dot map with a route Sweden → London → Marbella for origin, training and base
+  - each client name set huge with a photo of the hotel inside the letters, the camera gliding from name to name (v5; v4's client page was "too boring")
+  - a stamped photo for each place she works
+  - a floor-plan blueprint of one of her rooms, then its photo, for "first sketch to the last detail"
+  - swatches cut out of her real rooms on screen and flown onto a material board for "every fabric, every stone" (v5; v4's grid of cards was "too boring")
+  - two still frames and a hard cut for the calm payoff line
+  - a viewfinder for the call to action
+
+  v3 used a glowing counter, a passport page, a glowing roll call and a filter-made sketch for the same facts. The user said those read as AI.
+- **Their portrait goes on the line that names them.**
+
+**End.** Put a `signature` on the last shot: their name, one line on what they do and where, and the website in lowercase.
 
 ## Sound
 
@@ -146,12 +271,23 @@ Measured on the references: 22 of 23 have a **continuous music bed**. Their quie
 
 - **Bed:** slow, sparse, cinematic. Neoclassical or ambient piano, soft strings, a pad. No drums, no vocals, no drops. It plays from frame 0 (or fades in over 10 fr), stays at one level, and fades out with the picture.
 - **Level:** put the music's average about 12–15 dB under the voice. Check it in a pause: if the music is clearly audible there but never covers a word, it's right.
-- **Sound effects: none by default.** On the test edit the user rejected both whooshes on cuts ("so bad") and a thunder hit on "thunderstorm" (it pumped in and out). Cuts are silent, and the music bed carries the video. Add an effect only if the user asks for one by name.
+- **Sound effects: no whooshes, swooshes or risers, ever.** The user rejected:
+  - whooshes on cuts on the test edit ("so bad"), and again on the Holmquist reel
+  - a thunder hit on "thunderstorm" (it pumped in and out)
+
+  Cuts are silent, and the music bed carries the video. One soft low boom under the turn onto the client's portrait went through on Holmquist v3 without complaint. Ask before using any other hit.
+- **Camera sounds are welcome on camera scenes.** On the Holmquist reel the user asked for camera shutters instead of whooshes. v3's clicks also went through without complaint:
+  - a shutter on each print that lands and on each viewfinder snap
+  - a soft click on the photo burst (v3 also clicked on the counter landing and each passport seal; those scenes are gone in v4)
+
+  Keep them clearly under the voice. Ask before adding any other kind of effect.
+- **Headroom:** the mix must peak at −1 dBFS or lower. Holmquist v3 hit 0 dB. In the kit, lower `gain` on the edit: it scales voice, music and effects together and keeps the balance. Holmquist uses 0.85, which gives −1.4 dB.
 - **Sourcing:**
   - Wikimedia Commons, filetype:audio. Good CC BY artists: Scott Buckley, Chris Zabriskie, Kai Engel, Kevin MacLeod.
   - Free Music Archive, Pixabay Music.
   - Credit CC BY tracks in the post caption.
-- **Ask in Round 1:** add "Music?" to the style questions. Offer 2–3 named tracks plus "no music". Don't offer sound effects.
+  - Epidemic Sound, including its sounds in Higgsfield: client and brand work needs an Epidemic Pro plan or above, because Creator covers only non-commercial use. Check the licence before a client's reel goes out.
+- **Ask in Round 1:** add "Music?" to the style questions. Offer 2–3 named tracks plus "no music". Offer camera sounds only when the plan has camera scenes, and never offer whooshes.
 
 ## Sourcing images and b-roll online
 
@@ -166,6 +302,20 @@ When the edit needs a picture for a spoken noun, search online. Don't leave a pl
 - **Licences**: use PD/CC0 freely. For CC BY / BY-SA, put the credit from the `.json` in the post description. Never use watermarked or rights-managed images.
 - Every still gets a slow push-in (+2–5 % over the shot, linear) and the video's grade (muted or B/W).
 
+## The renderer (`assets/reel-kit`)
+
+A Remotion 4 project that draws any edit in this guide. Each edit is one `Edit` object: words, caption groups, scenes, sound and theme. It has three examples:
+- the V19 re-edit (talking head)
+- the Cloke interview (real-footage b-roll)
+- the Holmquist promo (every promo scene type)
+
+Its `README.md` has the steps. In short:
+1. Copy the folder to a working folder (for example the gitignored `test-render/`), run `npm install`, and put the media in `public/`.
+2. Write `src/<project>.ts` and register it in `Root.tsx`.
+3. Run `npm run stills`, then `npm run render`.
+
+The kit folder is the source of truth. Copy any renderer improvement back into it, so the next edit has it and git keeps it. Never put a client's photos or licensed sounds in the kit.
+
 ## Output format when planning an edit
 
 When asked to plan an edit, produce a word-level timeline the editor (or code such as Remotion) can follow:
@@ -173,7 +323,7 @@ When asked to plan an edit, produce a word-level timeline the editor (or code su
 ```json
 {
   "fps": 30, "accent": "#0A4CF5", "caption_band_pct": 62,
-  "small_reveal": "in_place_fade_3fr", "hero_reveal": "rise_60px_8fr", "texture": "grain16+coarse8+vignette",
+  "small_reveal": "in_place_fade_3fr", "hero_reveal": "rise_60px_8fr", "texture": "clean",
   "groups": [
     { "in": 0.84, "out": 2.31,
       "small": [{"w": "People", "t": 0.84}, {"w": "can", "t": 0.98}, {"w": "literally", "t": 1.10}],

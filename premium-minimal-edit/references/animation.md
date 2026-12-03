@@ -5,7 +5,9 @@ All durations were measured frame by frame from the references. Most are 30 fps,
 The governing idea: **motion is almost entirely on the way in, and it is short**. Things arrive in 0–9 frames, sit still while they are read, and leave by a hard cut or an instant replace. No exit animations, no bounces on text, no looping wiggles.
 
 > **House rule (overrides the menus below): all text rises from the bottom.**
-> - Hero: 60 px (at 1080 w) → 0 over 8 fr, opacity 50 → 100 % over the first 4 fr.
+> - Hero: 60 px (at 1080 w) → 0 over 8 fr, opacity 50 → 100 % over the first 4 fr, and **soft to sharp: blur 12 px → 0 over the first 5 fr** (the references' H2 blur-rise). Without the blur, the rise read as a hard-edged slide next to the references. Scene type (titles, labels, map names) uses the same rise with a 10 px blur.
+> - Location names: each letter blurs in and rises 16 px, 1.2 fr apart; the second line fades in soft as one piece. Never scramble letters through random characters or type them on: no reference does it, and it reads as a tech effect.
+> - **Motion blur on every move that crosses the frame** (camera glides, whips, cards flying or sliding in): a 180° shutter, as the references' After Effects renders have it (V09 whips, V10 pans, V23 card slides). The kit does it per shot (see `MotionBlur` in `Reel.tsx`). A camera glide between two layouts uses in-out easing over ~16 fr, not expo-out: expo-out jumps a third of the way in its first frame, which even with motion blur is too fast to read.
 > - Small words: no movement. They appear in place, grey to white over 3 fr (W2), as in the references.
 > - Easing: expo-out on every move.
 > - No slides from the side or top, no pops, no drops.
