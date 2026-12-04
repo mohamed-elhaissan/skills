@@ -147,8 +147,7 @@ export type Sfx = {src: string; at: number; volume: number};
 // gain = master volume on everything (voice, music, sfx), so the balance stays and the peaks get headroom
 // texture 'grain' = 'clean' with a stronger, slightly larger fine grain that moves every frame and a soft matte (blacks
 // lifted a touch): it reads as shot on film, still with no dust, hairs, mottling or leaks
-// texture 'paper' = 'grain' plus a still sheet of paper (public/tex/paper.png: soft clouds, mottle, fine tooth) under the
-// graphic scenes, multiplied on light pages and soft-light on dark ones, with uneven light (brighter top left, warm
-// falloff to the corners). Like the references' paper cards (V01, V04): the paper holds still, only the grain moves.
-export type Edit = {words: Word[]; groups: Group[]; shots: Shot[]; flashes: number[]; audio?: string; duration: number; fadeOut?: number; music?: Music; sfx?: Sfx[]; theme?: Theme; signature?: {title: string; sub: string; at?: number; url?: string}; stamps?: Stamp[]; texture?: 'film' | 'clean' | 'grain' | 'paper'; gain?: number};
+// 'grain' also lights cream pages unevenly (a smooth warm falloff, no mottle). A still paper sheet under the graphics
+// ('paper', Holmquist v5) read as "dirt and dust" and was removed: never put mottle or static specks on the picture.
+export type Edit = {words: Word[]; groups: Group[]; shots: Shot[]; flashes: number[]; audio?: string; duration: number; fadeOut?: number; music?: Music; sfx?: Sfx[]; theme?: Theme; signature?: {title: string; sub: string; at?: number; url?: string}; stamps?: Stamp[]; texture?: 'film' | 'clean' | 'grain'; gain?: number};
 export const V19_EDIT: Edit = {words: WORDS, groups: GROUPS, shots: SHOTS, flashes: FLASHES, audio: 'audio.m4a', duration: DURATION};

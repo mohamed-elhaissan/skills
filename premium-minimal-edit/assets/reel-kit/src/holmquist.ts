@@ -169,7 +169,7 @@ export const HOLMQUIST_EDIT: Edit = {
   sfx: SFX,
   gain: 0.85, // the Seed Audio take peaks at full scale on its loudest words; -1.4 dB on the whole mix leaves headroom for AAC
   stamps: STAMPS,
-  texture: 'paper', // v5: still paper under the graphics (mottle + uneven light, like the references' cards) + fine moving film grain, no dust
+  texture: 'grain', // fine moving grain + soft matte + smooth light on cream; v5's paper sheet read as dirt and dust
   theme: THEME,
   signature: {title: 'Victoria Holmquist', sub: 'Interior Architecture · Marbella', at: SNAPS[2] + 0.8, url: 'victoriaholmquist.com'},
 };

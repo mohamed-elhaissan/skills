@@ -27,7 +27,7 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const Grain: React.FC<{opacity: number; coarse?: boolean; top?: boolean}> = ({opacity, coarse, top}) => {
   const frame = useCurrentFrame();
   const {texture} = useEdit();
-  const grainy = texture === 'grain' || texture === 'paper'; // 'grain'/'paper' = clean, with a stronger, slightly larger grain that moves every frame
+  const grainy = texture === 'grain'; // 'grain' = clean, with a stronger, slightly larger grain that moves every frame
   if ((texture === 'clean' || grainy) && (coarse || !top)) return null;
   const seed = (grainy ? frame : Math.floor(frame / 2)) + (coarse ? 5000 : 0); // grain refreshes on twos (every frame for 'grain')
   return (
@@ -46,7 +46,6 @@ const Grain: React.FC<{opacity: number; coarse?: boolean; top?: boolean}> = ({op
 const ShotView: React.FC<{shot: Shot; len: number}> = ({shot, len}) => {
   const frame = useCurrentFrame();
   const T = useTheme();
-  const bare = React.useContext(BareCtx);
   if (shot.kind === 'dark')
     return (
       <AbsoluteFill style={{background: T.black}}>
@@ -121,9 +120,8 @@ const ShotView: React.FC<{shot: Shot; len: number}> = ({shot, len}) => {
     const live = items.filter((x) => x.t >= 0);
     const top = live[live.length - 1] ?? items[0];
     const pop = Math.max(0, ...live.map((x) => interpolate(x.t, [0, 1, 3], [0.35, 0.35, 0], clamp)));
-    const ground_ = bare ? undefined : ground(shot, T);
     return (
-      <AbsoluteFill style={{background: ground_, overflow: 'hidden'}}>
+      <AbsoluteFill style={{background: ground(shot, T), overflow: 'hidden'}}>
         {shot.surface === 'table' ? (
           // a dark table under a soft pool of warm light (the ground): a lit surface, not a glow
           null
@@ -757,8 +755,8 @@ const RouteShot: React.FC<{shot: Extract<Shot, {kind: 'route'}>}> = ({shot}) => 
           );
         })}
       </svg>
-      {/* the map fades into the page under the caption band, so the words sit on clean paper (drawn above the blur samples) */}
-      {!React.useContext(BareCtx) && <AbsoluteFill style={{background: overlayOf(shot, T)}} />}
+      {/* the map fades into the page under the caption band, so the words sit on clean paper */}
+      <AbsoluteFill style={{background: `linear-gradient(to bottom, transparent 70%, ${hexA(T.paper, 0.92)} 82%, ${T.paper} 100%)`}} />
       {shot.stops.map((s, i) => {
         const t = frame - rel(s.at);
         if (t < 0) return null;
@@ -1124,10 +1122,10 @@ const BlueprintShot: React.FC<{shot: Extract<Shot, {kind: 'blueprint'}>; len: nu
 // Motion blur, as the references' After Effects renders have it (180° shutter: V09 whips, V10 pans, V23 card slides).
 // The shot is drawn `samples` times across half a frame, centred on this frame, and averaged. The samples are clamped to
 // the shot, so a hard cut never ghosts the outgoing shot. Only the shot kinds that move get it (it costs a render per sample).
+// The average is a running one with normal blending (sample k at opacity 1/k over the ones before), never a sum of
+// 1/n-opacity copies: summing rounds every copy to 8 bits, which banded smooth gradients and white walls purple and green
+// (Holmquist v5). With a running average, pixels that are the same in every sample come out exactly unchanged.
 const BLUR_KINDS = new Set<Shot['kind']>(['timeline', 'route', 'blueprint', 'prints', 'clients', 'swatches']);
-// The still ground of a blurred shot is painted once, under the samples: summing ten 8-bit copies of a smooth gradient
-// bands it (a purple blob appeared behind "Nobu" in the first v5 test). Inside the samples, BareCtx drops it.
-const BareCtx = React.createContext(false);
 const ground = (shot: Shot, T: ReturnType<typeof useTheme>): string => {
   switch (shot.kind) {
     case 'timeline': return `radial-gradient(ellipse 90% 60% at 50% 50%, #241811 0%, ${T.black} 75%)`;
@@ -1139,27 +1137,19 @@ const ground = (shot: Shot, T: ReturnType<typeof useTheme>): string => {
     default: return T.black;
   }
 };
-// a still gradient that sits over a blurred shot's moving content, drawn once above the samples for the same reason
-const overlayOf = (shot: Shot, T: ReturnType<typeof useTheme>): string | undefined =>
-  shot.kind === 'route' ? `linear-gradient(to bottom, transparent 70%, ${hexA(T.paper, 0.92)} 82%, ${T.paper} 100%)` : undefined;
-const useGround = (shot: Shot) => (React.useContext(BareCtx) ? undefined : ground(shot, useTheme()));
-const MotionBlur: React.FC<{len: number; bg: string; over?: string; samples?: number; children: React.ReactNode}> = ({len, bg, over, samples = 12, children}) => {
+const useGround = (shot: Shot) => ground(shot, useTheme());
+const MotionBlur: React.FC<{len: number; samples?: number; children: React.ReactNode}> = ({len, samples = 12, children}) => {
   const frame = useCurrentFrame();
   return (
-    <AbsoluteFill style={{background: bg}}>
-      <AbsoluteFill style={{isolation: 'isolate'}}>
-        <BareCtx.Provider value>
-          {Array.from({length: samples}, (_, i) => {
-            const at = Math.min(len - 0.001, Math.max(0, frame + 0.5 * (i / (samples - 1) - 0.5)));
-            return (
-              <AbsoluteFill key={i} style={{mixBlendMode: 'plus-lighter', opacity: 1 / samples}}>
-                <Freeze frame={at}>{children}</Freeze>
-              </AbsoluteFill>
-            );
-          })}
-        </BareCtx.Provider>
-      </AbsoluteFill>
-      {over && <AbsoluteFill style={{background: over}} />}
+    <AbsoluteFill>
+      {Array.from({length: samples}, (_, i) => {
+        const at = Math.min(len - 0.001, Math.max(0, frame + 0.5 * (i / (samples - 1) - 0.5)));
+        return (
+          <AbsoluteFill key={i} style={{opacity: 1 / (i + 1)}}>
+            <Freeze frame={at}>{children}</Freeze>
+          </AbsoluteFill>
+        );
+      })}
     </AbsoluteFill>
   );
 };
@@ -1167,7 +1157,6 @@ const MotionBlur: React.FC<{len: number; bg: string; over?: string; samples?: nu
 const Picture: React.FC = () => {
   const frame = useCurrentFrame();
   const {shots: SHOTS, duration: DURATION} = useEdit();
-  const T = useTheme();
   // opening zoom-out 115 % -> 100 % over 12 frames, expo ease-out
   const z = interpolate(frame, [0, 12], [1.15, 1], {...clamp, easing: EXPO_OUT});
   return (
@@ -1178,7 +1167,7 @@ const Picture: React.FC = () => {
         return (
           <Sequence key={i} from={from} durationInFrames={to - from}>
             {BLUR_KINDS.has(s.kind) ? (
-              <MotionBlur len={to - from} bg={ground(s, T)} over={overlayOf(s, T)} samples={s.kind === 'clients' ? 16 : 12}>
+              <MotionBlur len={to - from} samples={s.kind === 'clients' ? 16 : 12}>
                 <ShotView shot={s} len={to - from} />
               </MotionBlur>
             ) : (
@@ -1339,38 +1328,21 @@ const Flashes: React.FC = () => {
 
 // whole-frame texture, on top of picture AND type: fine film grain + coarse grain + soft vignette.
 // On a paper card the black edge turned the cream grey and dirty, so there it is a faint warm edge instead.
-// texture 'paper': graphic scenes sit on a still sheet of paper (flat colour never reads as flat), photos get grain only
-const FLAT_KINDS = new Set<Shot['kind']>(['timeline', 'blueprint', 'blue', 'dark', 'anim2d', 'clients']);
 const Texture: React.FC = () => {
   const frame = useCurrentFrame();
   const {shots, texture} = useEdit();
   const film = texture === 'film'; // film look: grain roughly half as strong again
-  const paper = texture === 'paper';
-  const grainy = texture === 'grain' || paper; // grain: clean + a stronger fine grain and a soft matte
+  const grainy = texture === 'grain'; // grain: clean + a stronger fine grain and a soft matte
   const clean = texture === 'clean' || grainy; // clean: one faint fine grain, a lighter edge, nothing else
-  const shot = shotAt(shots, frame / FPS);
-  const onPaper = isLight(shot);
-  const flat = onPaper || FLAT_KINDS.has(shot.kind);
+  const onPaper = isLight(shotAt(shots, frame / FPS));
   const edge = onPaper ? 'transparent 65%, rgba(60,40,20,0.1) 100%' : `transparent 55%, rgba(0,0,0,${clean ? 0.32 : 0.45}) 100%`;
   return (
     <>
-      {paper && flat && (
-        <>
-          {/* the sheet: multiplied into cream (ink and all, like print), soft-light on dark grounds so it shows there too */}
-          <AbsoluteFill style={{mixBlendMode: onPaper ? 'multiply' : 'soft-light', opacity: onPaper ? 0.16 : 0.4, pointerEvents: 'none'}}>
-            <Img src={staticFile('tex/paper.png')} style={{width: '100%', height: '100%'}} />
-          </AbsoluteFill>
-          {/* uneven light, as on a photographed card: brightest upper left, a warm (never grey) falloff to the corners */}
-          <AbsoluteFill
-            style={{
-              pointerEvents: 'none',
-              mixBlendMode: onPaper ? 'multiply' : 'screen',
-              background: onPaper
-                ? 'radial-gradient(ellipse 105% 75% at 38% 30%, #ffffff 0%, #fdfaf5 35%, #ecdfce 100%)'
-                : 'radial-gradient(ellipse 85% 60% at 40% 32%, rgba(255,226,196,0.075) 0%, transparent 72%)',
-            }}
-          />
-        </>
+      {/* 'grain' on a cream page: smooth uneven light, as on a photographed card (brightest upper left, a warm falloff to the
+          corners). Only a smooth gradient: the still paper sheet that v5 laid under the graphics (mottle and a fine static
+          tooth) read as "dirt and dust" and was removed. */}
+      {grainy && onPaper && (
+        <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'multiply', background: 'radial-gradient(ellipse 105% 75% at 38% 30%, #ffffff 0%, #fdfaf5 35%, #ecdfce 100%)'}} />
       )}
       {/* soft matte: the darkest blacks lift to a warm near-black, like a film print */}
       {grainy && <AbsoluteFill style={{background: '#1C140F', mixBlendMode: 'lighten', pointerEvents: 'none'}} />}

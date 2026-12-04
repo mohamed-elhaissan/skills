@@ -6,6 +6,7 @@
     "render": "remotion render src/index.ts",
     "stills": "node scripts/stills.mjs",
     "voice": "node scripts/align-voice.mjs",
+    "variety": "node scripts/variety.mjs",
     "sheet": "remotion still src/index.ts Sheet out/sheet.jpg"
   },
   "dependencies": {

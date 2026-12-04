@@ -4,3 +4,8 @@ test-render/
 *.mp4
 *.webm
 *.mov
+
+# motion kit installs and renders
+node_modules/
+out/
+*-workspace/

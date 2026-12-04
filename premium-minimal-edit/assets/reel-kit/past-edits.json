@@ -1,0 +1,30 @@
+{
+  "_about": "Every delivered edit, oldest first. npm run variety checks a new edit against these so no two videos come out the same. Add an entry after each delivery. 'shots' is the shot kinds in order, as in the edit's shots list.",
+  "edits": [
+    {
+      "name": "Holmquist v6",
+      "date": "2026-12-04",
+      "client": "Victoria Holmquist, interior architect, Marbella",
+      "file": "src/holmquist.ts",
+      "structure": "fact ladder",
+      "hook": "contrast line over a photo burst",
+      "motif": "photo shoot (shutter, prints, viewfinder)",
+      "palette": "terracotta, espresso, cream",
+      "shots": ["montage", "image", "timeline", "image", "route", "prints", "clients", "image", "image", "image", "blueprint", "swatches", "strips", "image", "image", "camera"],
+      "ending": "viewfinder snaps, prints land, signature"
+    },
+    {
+      "name": "Luxury Residence",
+      "date": "2026-12-04",
+      "client": "Luxury Residence, premium real estate, Poznań and Costa del Sol",
+      "file": null,
+      "note": "Reconstructed from the delivered video. The user rejected it as a copy of Holmquist: same structure, same scenes, same order.",
+      "structure": "fact ladder",
+      "hook": "contrast line over a photo burst",
+      "motif": "photo shoot (shutter, prints, viewfinder)",
+      "palette": "navy, gold, cream",
+      "shots": ["montage", "dark", "image", "image", "prints", "image", "strips", "timeline", "route", "clients", "image", "paper", "image", "image", "camera"],
+      "ending": "viewfinder snaps, prints land, signature"
+    }
+  ]
+}

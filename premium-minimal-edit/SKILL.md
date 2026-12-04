@@ -25,6 +25,19 @@ The user's feedback overrides the references. Where they differ, rules 6, 9 and 
 
 A calm speaker on a dark (or bright, high-key) set. Captions build word by word on the speaker's chest. Small white grotesk words lead into **one big word per phrase**, and that word is set in a contrasting voice (bold italic serif by default, heavy grotesk for contrast, or white on an accent box), locked tight under the small line. One accent is the only colour: electric blue, or a client's brand colour. Each showable phrase gets dimmed **real footage of exactly that thing** (the storm, the flooded street, the river). Pivot lines become flat blue or off-white type cards with grain; explanations become thin-line diagrams on the same black or white canvas. Everything arrives fast (0–9 frames) with a smooth deceleration, sits perfectly still, and leaves by a hard cut. Frames are 60–90 % empty.
 
+## Every video is its own film (read this first)
+
+The style is shared: the type, the grain, the rise from the bottom, the hard cuts. **The film is not.** The structure, the hook, the scene moves and the ending have to be new for every client.
+
+On 2026-12-04 a promo for a real-estate agency ("Luxury Residence", Poznań and Costa del Sol) came out as a copy of the Holmquist reel. It had the same photo-burst hook, prints on a table, line of dots, dot-map route, place names with photos in the letters, viewfinder ending and prints under the signature, in the same order. The user's verdict: "it creates the same video". The Holmquist reel is **one example of the style. It is never a template.**
+
+So, for every new video:
+- **Find the concept first** (workflow step 0b). It's one visual idea that comes from this client's own world and runs through the whole reel. For example: keys and doors for an estate agent, the pass and the plate for a restaurant, a sketch becoming a room for an architect.
+- **Pick a story structure** from "Promo reel for a business", and not the one the last edit used.
+- **Invent at least two new scene types** that only make sense for this client, build them in `Reel.tsx`, and add them to `references/scenes.md`. The scene list is a vocabulary that grows; it isn't a menu to work through.
+- **Reuse at most a third** of the signature scenes of any earlier edit. Don't open or close the way either of the last two edits did. `npm run variety -- src/<edit>.ts` checks this against `past-edits.json`, and it must pass before any render.
+- **Log the delivered edit** in `assets/reel-kit/past-edits.json`, so the next video knows what not to repeat.
+
 ## The 12 rules
 
 **Timing** (`references/timing.md`)
@@ -67,7 +80,7 @@ A calm speaker on a dark (or bright, high-key) set. Captions build word by word 
    - The references are heavier: 16 % fine grain, 8 % coarse grain and a 45 % vignette. The kit's film look (`texture: 'film'`) also adds dust, hairs, paper fibre and a light leak.
    - The user called both "not clean" on the Holmquist reel. Use them only if the user asks for a film look by name.
    - If the user asks for more texture that still reads clean, use `texture: 'grain'`: a stronger, slightly larger fine grain that moves every frame and a soft matte, still with no dust. Render with `--crf 15`, or the grain is lost to compression.
-   - **For graphic scenes, use `texture: 'paper'`** (Holmquist v5). On v4 the user said the texture still wasn't like the references. Their flat cards are printed paper, photographed: a still mottle and uneven light under the type, with fine grain moving on top (per-pixel noise alone reads as video static). `'paper'` puts a baked paper sheet (`PaperTex`) under cream pages, dark grounds and the blueprint, and keeps photos to grain only. No dust, hairs or leaks.
+   - **No mottle, no specks, ever.** Holmquist v5 laid a still paper sheet (clouds, mottle, a static tooth) under the graphic scenes to copy the references' paper cards. The user said it ruined the video: "dirt and dust". Texture is fine moving grain only, plus smooth light (a gradient, never a pattern).
 
    **No glows, and no blurred photos behind type.** On Holmquist v3 the user called every glow (on "feel", on "25", on the client names) "so AI", and disliked the blurred photo behind the prints and the client names. Emphasis is colour (the accent), size or position. A scene with type gets a clean ground: the cream page, a lit table, or the photo itself.
 
@@ -100,6 +113,7 @@ A calm speaker on a dark (or bright, high-key) set. Captions build word by word 
 ## Workflow for a new video
 
 0. **Get the brief** (Round 0 below) before anything else. Half of the Holmquist reel's cost was rework that the brief would have prevented. The user wanted 30 s or more and a script that said who she is, and nobody asked up front.
+0b. **Find the concept** (Round 0b below). Read `assets/reel-kit/past-edits.json` first, so you know what has been done. Then pitch three different concepts and let the user pick one. Each concept has a story structure, a motif from the client's world, a hook and an ending, and the scene moves that come out of them.
 1. **Get the words, with timestamps.**
    - **Talking head or voice-over:** transcribe with Whisper (`word_timestamps=True`).
    - **Promo reel:** write the script and get it approved as text. Then generate the voice and time it with the kit's `scripts/align-voice.mjs`. See "Promo reel for a business".
@@ -109,6 +123,7 @@ A calm speaker on a dark (or bright, high-key) set. Captions build word by word 
 4. **Build the timeline** (rules 1–4): word in-points, hero −3 fr, group out-points, cuts, punch-ins every 2–4 sentences.
 5. **Style it** (rules 5–9): pick one caption band and one accent colour for the whole video, and set `texture: 'clean'`. The text entrance is fixed: everything rises from the bottom (rule 10).
 6. **Animate** (rules 10–12) with the values in `references/animation.md` §7 (easing table).
+6a. **Check variety.** Run `npm run variety -- src/<edit>.ts`. It compares the edit's scenes with every edit in `past-edits.json`. If it fails, change the scenes (build a new scene type, or pick another move) until it passes. Never render a failing edit, and never loosen the check to make it pass.
 6b. **Check stills before the full render.**
    - Render one frame per scene with `npm run stills -- <Composition> <dir> <frame…>`. It bundles once, so this takes seconds where a full render takes minutes.
    - Look at every frame. Check for clipped text, a caption over a face, a seal or label off the edge, or a sketch too faint to read. Fix these first.
@@ -141,8 +156,15 @@ A calm speaker on a dark (or bright, high-key) set. Captions build word by word 
    - It says who, what, for whom and where.
    - It ends with the website on screen.
 
+   **Not a copy**
+   - `npm run variety` passes: at most a third of the signature scenes are shared with any earlier edit, and the opener and closer differ from the last two edits.
+   - At least two scene types were built new for this client.
+   - The story structure is not the one the last edit used.
+   - Mute test against the last edit: set the two side by side with the sound off. A viewer must not think they're the same video with new photos.
+
    **Process**
    - Stills of every scene were checked before the full render (step 6b).
+   - After delivery, the edit is logged in `assets/reel-kit/past-edits.json`.
 8. **Deliver at once.** Send the video file to the user the moment the render finishes, before any polishing. On the Holmquist reel the user had to ask where the video was. Then:
    - Give the path and length.
    - Say what's not checked yet.
@@ -171,6 +193,22 @@ Fill in this one-page brief from what the user already said and from the client'
 | **Sound** | music bed, no whooshes, and camera sounds only on camera scenes (see "Sound") |
 | **Formats** | 9:16 only, unless the user asks for 1:1 or 16:9 as well |
 | **Who approves** | for a client, the client approves the reel (their name, photos and the AI voice) before it's posted |
+
+### Round 0b: the concept (once per video, one call)
+
+Read `assets/reel-kit/past-edits.json`, then pitch **three concepts** that differ from each other and from every logged edit. Each concept has:
+- a one-line idea
+- a story structure (see "Promo reel for a business")
+- the motif from the client's world
+- a hook and an ending
+- 2–3 new scene moves that come out of the motif
+
+Ask in one AskUserQuestion call, and put each concept's shot outline in the option `preview`. Example for an estate agent:
+- **"The key"**: one brass key travels the whole reel. It turns in a door for the hook, hangs on a board of keys for the listings, and is handed over for the CTA. New moves: a door swings open onto each property, and a key board fills hook by hook.
+- **"Sold quietly"**: off-market as the story. Listings are shown as a dossier being leafed through, and the addresses are redacted, then revealed. New moves: a dossier page turn, and a redaction bar wipe.
+- **"One house, start to keys"**: the seven steps told on one property, the same house in every shot. New moves: a split screen of the house before and after staging, and a drone rise.
+
+Never offer a concept that reuses the opener, the closer or the structure of the last edit.
 
 ### Round 1: style (once per video, one call)
 
@@ -222,19 +260,24 @@ This is not a choice. Every word (hero, small words, boxed hero, card text) rise
 
 ## Promo reel for a business
 
-A narrated reel that says who a business is and what it does, built from the client's own photos. The worked example is the Holmquist reel in `assets/reel-kit/src/holmquist.ts`: 41 s, 26 phrases, 79 words.
+A narrated reel that says who a business is and what it does, built from the client's own photos. The Holmquist reel (`assets/reel-kit/src/holmquist.ts`, 41 s) shows how an edit is *written*. Don't copy its structure or scenes (see "Every video is its own film").
 
 **Script.** Write it, and get it approved as text before generating any voice.
 - **Length:** 30–45 s, which is 70–90 words at a calm narrator's pace (about 2 words a second).
-- **Order that worked:**
-  1. Hook: a contrast line, 2–3 s.
-  2. Who: name, origin, training, base, years in business.
-  3. What: the kinds of work.
-  4. Proof: named clients.
-  5. Where: places they've worked.
-  6. How: process and craft.
-  7. Payoff.
-  8. Name and call to action.
+- **Every structure must still say** who, what, for whom, where, and end on the website. Pick the structure in Round 0b, and never the one the last logged edit used:
+
+  | Structure | Shape | Suits |
+  |---|---|---|
+  | **Fact ladder** (Holmquist, Luxury Residence) | hook → who → what → proof → where → how → payoff → CTA | used twice already, so avoid it for now |
+  | **Problem → answer** | the buyer's pain in their words → what goes wrong elsewhere → how this business removes it, step by step → CTA | services, agencies, software |
+  | **One project, start to finish** | follow one real job or property from the first call to the handover; the facts land along the way | builders, agents, studios with a process |
+  | **Walk-through** | one continuous walk through one place, room by room or street by street; each space carries one fact | estates, hotels, restaurants, venues |
+  | **The numbers** | 4–6 hard numbers from their site, each its own beat, then what they add up to | firms with track records |
+  | **Manifesto** | three things they refuse to do, three things they insist on, then who they are | founders, craft brands |
+  | **Before / after** | the same space or result, then and now, 3–4 times | renovation, staging, design |
+  | **A day** | morning to night at the business, with real moments | restaurants, clinics, shops |
+
+- **Hooks vary too.** Open with a question, a hard number, a cold open on one detail, a contrast line, a POV ("You've found the house. Now what?") or a bold claim. Don't use the opener of the last two edits.
 - **Facts only from the client's own site or profiles.** Never invent a number, client or award.
 - **One fact per short phrase.** The narrator pauses between phrases, so each fact gets its own beat and its own scene.
 
@@ -250,20 +293,12 @@ A narrated reel that says who a business is and what it does, built from the cli
 
 **Pictures**
 - **Collect the client's own project photos** from their site, and keep the file names readable (`nobu-hotel-hab.jpg`). List them in `Sheet.tsx` and render the `Sheet` composition to see them all at once before you cast.
-- **Cast a scene type for every fact.** On Holmquist v4:
-  - a line of 25 dots for "25 years"
-  - a dot map with a route Sweden → London → Marbella for origin, training and base
-  - each client name set huge with a photo of the hotel inside the letters, the camera gliding from name to name (v5; v4's client page was "too boring")
-  - a stamped photo for each place she works
-  - a floor-plan blueprint of one of her rooms, then its photo, for "first sketch to the last detail"
-  - swatches cut out of her real rooms on screen and flown onto a material board for "every fabric, every stone" (v5; v4's grid of cards was "too boring")
-  - two still frames and a hard cut for the calm payoff line
-  - a viewfinder for the call to action
-
-  v3 used a glowing counter, a passport page, a glowing roll call and a filter-made sketch for the same facts. The user said those read as AI.
+- **Cast a move for every fact, from the concept.** Ask what this fact looks like *in this client's world*, then build that. The existing scene types (`references/scenes.md`) are earlier answers for other clients. Use one only when it's clearly the best picture for the line, and stay within the one-third limit.
+  - How Holmquist's moves came about: her craft is drawing and materials, so "first sketch to the last detail" became a floor plan drawing on, and "every fabric, every stone" became swatches cut from her rooms. That *way of thinking* is the lesson. The blueprint and the swatches are not.
+  - What the user rejected anywhere: glowing counters, passport pages with seals, glowing roll calls, filter-made sketches ("so AI"), grids of cards popping in, and plain lists of rows ("too boring").
 - **Their portrait goes on the line that names them.**
 
-**End.** Put a `signature` on the last shot: their name, one line on what they do and where, and the website in lowercase.
+**End.** Put a `signature` on the last shot: their name, one line on what they do and where, and the website in lowercase. The shot under it must differ from the last two edits' endings. Both logged edits ended on a viewfinder and then prints.
 
 ## Sound
 
