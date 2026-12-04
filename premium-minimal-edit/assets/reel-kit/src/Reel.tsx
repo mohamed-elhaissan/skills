@@ -12,9 +12,9 @@ const EditCtx = React.createContext<Edit>(null as unknown as Edit);
 const useEdit = () => React.useContext(EditCtx);
 const useTheme = () => useEdit().theme ?? BLUE;
 
-const {fontFamily: INTER} = loadInter('normal', {weights: ['500', '800'], subsets: ['latin']});
-const {fontFamily: PLAYFAIR} = loadPlayfair('italic', {weights: ['700'], subsets: ['latin']});
-const {fontFamily: MONTSERRAT} = loadMontserrat('normal', {weights: ['400', '600'], subsets: ['latin']});
+const {fontFamily: INTER} = loadInter('normal', {weights: ['500', '800'], subsets: ['latin', 'latin-ext']});
+const {fontFamily: PLAYFAIR} = loadPlayfair('italic', {weights: ['700'], subsets: ['latin', 'latin-ext']});
+const {fontFamily: MONTSERRAT} = loadMontserrat('normal', {weights: ['400', '600'], subsets: ['latin', 'latin-ext']});
 
 // easing table from references/animation.md §7
 const EXPO_OUT = Easing.bezier(0.16, 1, 0.3, 1);
@@ -199,6 +199,10 @@ const ShotView: React.FC<{shot: Shot; len: number}> = ({shot, len}) => {
   if (shot.kind === 'route') return <RouteShot shot={shot} />;
   if (shot.kind === 'clients') return <ClientsShot shot={shot} len={len} />;
   if (shot.kind === 'swatches') return <SwatchesShot shot={shot} len={len} />;
+  if (shot.kind === 'door') return <DoorShot shot={shot} len={len} />;
+  if (shot.kind === 'keys') return <KeysShot shot={shot} />;
+  if (shot.kind === 'keyhole') return <KeyholeShot shot={shot} len={len} />;
+  if (shot.kind === 'keycut') return <KeycutShot shot={shot} len={len} />;
 
   // still image: slow linear push-in +4 % over the shot, graded (theme.grade) so white type reads.
   // rack: opens 18 px soft and a touch closer, then pulls into focus over 12 frames (a macro lens finding the texture)
@@ -1125,7 +1129,7 @@ const BlueprintShot: React.FC<{shot: Extract<Shot, {kind: 'blueprint'}>; len: nu
 // The average is a running one with normal blending (sample k at opacity 1/k over the ones before), never a sum of
 // 1/n-opacity copies: summing rounds every copy to 8 bits, which banded smooth gradients and white walls purple and green
 // (Holmquist v5). With a running average, pixels that are the same in every sample come out exactly unchanged.
-const BLUR_KINDS = new Set<Shot['kind']>(['timeline', 'route', 'blueprint', 'prints', 'clients', 'swatches']);
+const BLUR_KINDS = new Set<Shot['kind']>(['timeline', 'route', 'blueprint', 'prints', 'clients', 'swatches', 'keys', 'door', 'keycut']);
 const ground = (shot: Shot, T: ReturnType<typeof useTheme>): string => {
   switch (shot.kind) {
     case 'timeline': return `radial-gradient(ellipse 90% 60% at 50% 50%, #241811 0%, ${T.black} 75%)`;
@@ -1134,6 +1138,8 @@ const ground = (shot: Shot, T: ReturnType<typeof useTheme>): string => {
     case 'prints': return shot.surface === 'table' ? `radial-gradient(ellipse 80% 48% at 50% 42%, #3B2A1F 0%, #2A1D15 45%, ${T.black} 85%)` : T.black;
     case 'clients': return `radial-gradient(ellipse 95% 65% at 50% 45%, #2A1D15 0%, ${T.black} 78%)`;
     case 'swatches': return T.paper;
+    case 'keys': return `radial-gradient(ellipse 85% 55% at 35% 22%, #ffffff 0%, transparent 65%), linear-gradient(to bottom, ${T.paper}, #E4E1DA)`;
+    case 'keycut': case 'keyhole': return `radial-gradient(ellipse 90% 60% at 50% 46%, #23264A 0%, ${T.black} 78%)`;
     default: return T.black;
   }
 };
@@ -1226,7 +1232,7 @@ const Caption: React.FC<{g: Group; next?: Group; idx: number}> = ({g}) => {
   // on a blue card the marker box flips: white box, blue type (V19 card)
   const onBlue = shot.kind === 'blue';
   const boxBg = onBlue ? C.white : T.accent;
-  const heroColor = onPaper && g.voice === 'serif' ? T.accent : g.voice === 'box' ? (onBlue ? T.accent : C.white) : ink;
+  const heroColor = onPaper && g.voice === 'serif' ? T.paperHero ?? T.accent : g.voice === 'box' ? (onBlue ? T.accent : C.white) : ink;
   // captions sit on the chest band; on cards just above centre; on full-screen 2D graphics they move to the top
   const centerY = shot.captionY ?? (shot.kind === 'anim2d' ? 0.2 : shot.kind === 'paper' || shot.kind === 'blue' ? 0.47 : 0.6);
   // glow hero: blurs in from 16 px with a soft halo in the theme's light accent, no rise
@@ -1394,7 +1400,7 @@ const Signature: React.FC = () => {
   const at = signature.at !== undefined ? f(signature.at) : f(last.at) + 6;
   if (frame < at) return null;
   const o = interpolate(frame, [at, at + 8], [0, 1], {...clamp, easing: QUICK_OUT});
-  const ink = last.kind === 'paper' ? T.ink : C.white;
+  const ink = isLight(last) ? T.ink : C.white;
   return (
     <AbsoluteFill style={{alignItems: 'center', opacity: o}}>
       <div style={{position: 'absolute', top: H * 0.8, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, color: ink, fontFamily: MONTSERRAT, fontWeight: 400, textTransform: 'uppercase'}}>
@@ -1409,7 +1415,8 @@ const Signature: React.FC = () => {
   );
 };
 
-export const Reel: React.FC<{edit: Edit}> = ({edit}) => (
+// muted = picture only (the side-by-side option previews play the sound of one version)
+export const Reel: React.FC<{edit: Edit; muted?: boolean}> = ({edit, muted}) => (
   <EditCtx.Provider value={edit}>
     <AbsoluteFill style={{background: (edit.theme ?? BLUE).black}}>
       <Picture />
@@ -1420,8 +1427,216 @@ export const Reel: React.FC<{edit: Edit}> = ({edit}) => (
       {edit.texture === 'film' && <FilmTexture />}{/* 'clean' skips the dust, hairs, fibre and light leak */}
       <Flashes />
       <FadeOut />
-      {edit.audio && <Audio src={staticFile(edit.audio)} volume={edit.gain ?? 1} />}
-      <Sound />
+      {!muted && edit.audio && <Audio src={staticFile(edit.audio)} volume={edit.gain ?? 1} />}
+      {!muted && <Sound />}
     </AbsoluteFill>
   </EditCtx.Provider>
 );
+
+// ---------- "The key" scenes (Luxury Residence, 2026-12-04) ----------
+// A brass key drawn in code, lying along +x: bow (ring) at the left, collar, shaft, and a bit hanging under the tip.
+// cut[i] 0-1 = how far tooth i has been cut into the bit (0 = a blank). Local size about 600 x 230.
+const KEY_DEPTH = [46, 22, 58, 30, 52, 18, 40];
+const brassStops = (T: ReturnType<typeof useTheme>, id: string) => (
+  <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#EFE6D2" />
+    <stop offset="0.35" stopColor={T.light} />
+    <stop offset="0.7" stopColor={T.accent} />
+    <stop offset="1" stopColor={T.dark} />
+  </linearGradient>
+);
+const KeyArt: React.FC<{cut?: number[]; id: string}> = ({cut = KEY_DEPTH.map(() => 1), id}) => {
+  const T = useTheme();
+  const bx0 = 380, bw = 30, bot = 118;
+  let bit = `M ${bx0} 17 L ${bx0} ${bot}`;
+  KEY_DEPTH.forEach((d, i) => {
+    const x = bx0 + i * bw, c = Math.max(0, Math.min(1, cut[i] ?? 0)) * d;
+    bit += ` L ${x + 2} ${bot} L ${x + 15} ${bot - c} L ${x + 28} ${bot}`;
+  });
+  bit += ` L ${bx0 + 7 * bw} ${bot} L ${bx0 + 7 * bw} 17 Z`;
+  return (
+    <svg width={620} height={240} viewBox="-10 -110 620 240" style={{overflow: 'visible'}}>
+      <defs>{brassStops(T, id)}</defs>
+      <g fill={`url(#${id})`} stroke={T.dark} strokeWidth={2}>
+        <path fillRule="evenodd" d="M 8 0 a 92 80 0 1 0 184 0 a 92 80 0 1 0 -184 0 Z M 52 0 a 48 40 0 1 0 96 0 a 48 40 0 1 0 -96 0 Z" />
+        <rect x={186} y={-30} width={34} height={60} rx={8} />
+        <rect x={216} y={-17} width={380} height={34} rx={6} />
+        <path d={bit} />
+      </g>
+      <path d="M 30 -40 a 80 70 0 0 1 120 -18" fill="none" stroke="#FFF8E8" strokeOpacity={0.45} strokeWidth={5} strokeLinecap="round" />
+      <line x1={230} y1={-8} x2={584} y2={-8} stroke="#FFF8E8" strokeOpacity={0.35} strokeWidth={3} strokeLinecap="round" />
+    </svg>
+  );
+};
+
+// door: navy double door, champagne mouldings, brass pulls and a keyhole escutcheon on the right leaf
+const DoorShot: React.FC<{shot: Extract<Shot, {kind: 'door'}>; len: number}> = ({shot, len}) => {
+  const frame = useCurrentFrame();
+  const T = useTheme();
+  const rel = (sec: number) => f(sec) - f(shot.at);
+  const keyAt = rel(shot.keyAt), turnAt = rel(shot.turnAt), openAt = rel(shot.openAt);
+  const hole = {x: W * 0.62, y: H * 0.52};
+  // push in on the keyhole until the doors open, then ease back as they swing
+  const push = interpolate(frame, [0, openAt], [1, 1.9], {...clamp, easing: Easing.bezier(0.33, 0, 0.6, 1)});
+  const pull = interpolate(frame, [openAt, openAt + 24], [0, 1], {...clamp, easing: INOUT});
+  const zoom = lerp(push, 1, pull);
+  const swing = interpolate(frame, [openAt, openAt + 26], [0, 104], {...clamp, easing: Easing.bezier(0.5, 0, 0.2, 1)});
+  // the key flies in from the camera and lands on the keyhole, then turns a quarter
+  const fly = interpolate(frame, [keyAt - 10, keyAt], [0, 1], {...clamp, easing: Easing.bezier(0.2, 0.6, 0.35, 1)});
+  const turn = interpolate(frame, [turnAt, turnAt + 9], [0, 90], {...clamp, easing: EXPO_OUT});
+  const behind = interpolate(frame, [openAt, len], [1.12, 1.0], {...clamp, easing: QUICK_OUT});
+  const leaf = (side: 'l' | 'r'): React.CSSProperties => ({
+    position: 'absolute', top: 0, height: H, width: W / 2, left: side === 'l' ? 0 : W / 2,
+    transformOrigin: side === 'l' ? '0% 50%' : '100% 50%',
+    transform: `perspective(2400px) rotateY(${side === 'l' ? swing : -swing}deg)`,
+    background: `linear-gradient(to bottom, #2A2D57 0%, #1E2040 38%, ${T.black} 100%)`,
+    boxShadow: side === 'l' ? 'inset -3px 0 0 #0C0D1E' : 'inset 3px 0 0 #0C0D1E',
+    backfaceVisibility: 'hidden',
+  });
+  const moulding = (x: number, y: number, w: number, h: number) => (
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, border: `2px solid ${hexA(T.accent, 0.42)}`, boxShadow: `inset 0 0 0 10px ${hexA('#000000', 0.12)}, inset 0 0 0 12px ${hexA(T.accent, 0.18)}`}} />
+  );
+  const handle = (x: number) => <div style={{position: 'absolute', left: x, top: H * 0.38, width: 16, height: 300, borderRadius: 8, background: `linear-gradient(to right, ${T.dark}, #EFE6D2 45%, ${T.accent})`}} />;
+  return (
+    <AbsoluteFill style={{background: T.black, overflow: 'hidden'}}>
+      {/* what's behind the door: the client's own film or photo */}
+      <AbsoluteFill style={{transform: `scale(${behind})`}}>
+        {shot.video ? (
+          <OffthreadVideo src={staticFile(shot.src)} startFrom={shot.startFrom ?? 0} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${(shot.focusX ?? 0.5) * 100}% 50%`, filter: T.grade}} />
+        ) : (
+          <Img src={staticFile(shot.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${(shot.focusX ?? 0.5) * 100}% 50%`, filter: T.grade}} />
+        )}
+        <AbsoluteFill style={{background: `linear-gradient(to bottom, transparent 40%, ${T.black}99 70%, ${T.black}CC 100%)`}} />
+      </AbsoluteFill>
+      {swing < 100 && (
+        <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: `${hole.x}px ${hole.y}px`}}>
+          <div style={leaf('l')}>
+            {moulding(70, 150, W / 2 - 140, H * 0.42)}
+            {moulding(70, H * 0.42 + 200, W / 2 - 140, H * 0.4)}
+            {handle(W / 2 - 60)}
+          </div>
+          <div style={leaf('r')}>
+            {moulding(70, 150, W / 2 - 140, H * 0.42)}
+            {moulding(70, H * 0.42 + 200, W / 2 - 140, H * 0.4)}
+            {handle(44)}
+            {/* escutcheon + keyhole at (hole.x, hole.y) in frame terms */}
+            <svg width={120} height={170} viewBox="-60 -85 120 170" style={{position: 'absolute', left: hole.x - W / 2 - 60, top: hole.y - 85}}>
+              <defs>{brassStops(T, 'esc')}</defs>
+              <rect x={-44} y={-78} width={88} height={156} rx={44} fill="url(#esc)" stroke={T.dark} strokeWidth={2} />
+              <circle cx={0} cy={-14} r={13} fill="#07070F" />
+              <path d="M -8 -6 L 8 -6 L 13 34 L -13 34 Z" fill="#07070F" />
+            </svg>
+            {/* the key seen from the camera: its oval bow lands on the keyhole and turns */}
+            {fly > 0 && (
+              <svg width={300} height={300} viewBox="-150 -150 300 300" style={{position: 'absolute', left: hole.x - W / 2 - 150, top: hole.y - 150, transform: `scale(${lerp(7, 1, fly)}) rotate(${turn}deg)`, opacity: Math.min(1, fly * 3)}}>
+                <defs>{brassStops(T, 'bow')}</defs>
+                <path fillRule="evenodd" d="M -92 0 a 92 62 0 1 0 184 0 a 92 62 0 1 0 -184 0 Z M -46 0 a 46 28 0 1 0 92 0 a 46 28 0 1 0 -92 0 Z" fill="url(#bow)" stroke={T.dark} strokeWidth={3} />
+                <path d="M -70 -24 a 80 50 0 0 1 110 -24" fill="none" stroke="#FFF8E8" strokeOpacity={0.5} strokeWidth={6} strokeLinecap="round" />
+              </svg>
+            )}
+          </div>
+        </AbsoluteFill>
+      )}
+      <Grain opacity={0.12} />
+    </AbsoluteFill>
+  );
+};
+
+// keys: a brass rail on a porcelain wall; each key drops onto its hook and swings to rest above a paper tag
+const KeysShot: React.FC<{shot: Extract<Shot, {kind: 'keys'}>}> = ({shot}) => {
+  const frame = useCurrentFrame();
+  const T = useTheme();
+  const rel = (sec: number) => f(sec) - f(shot.at);
+  const GAP = 720, railY = 300, zoom = shot.zoom ?? 1;
+  const items = shot.items.map((it, i) => ({...it, x: i * GAP, t: frame - rel(it.at)}));
+  // camera: glides (in-out, 16 fr) to centre each new key as it drops
+  let cam = 0;
+  items.forEach((it, i) => {
+    if (i > 0) cam = lerp(cam, it.x, interpolate(it.t, [-6, 10], [0, 1], {...clamp, easing: INOUT}));
+  });
+  return (
+    <AbsoluteFill style={{background: useGround(shot), overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: `scale(${zoom})`, transformOrigin: `${W / 2}px ${railY}px`}}>
+        <div style={{position: 'absolute', left: -2000, width: W + 4000, top: railY - 9, height: 18, borderRadius: 9, background: `linear-gradient(to bottom, #EFE6D2, ${T.accent} 55%, ${T.dark})`, boxShadow: '0 10px 18px rgba(40,30,20,0.18)'}} />
+        {items.map((it, i) => {
+          const x = W / 2 + (it.x - cam);
+          const drop = interpolate(it.t, [0, 9], [-520, 0], {...clamp, easing: Easing.bezier(0.5, 0, 0.75, 0)});
+          // damped swing after it catches the hook
+          const sw = it.t < 9 ? 0 : 9 * Math.exp(-(it.t - 9) / 14) * Math.sin((it.t - 9) / 3.2);
+          return (
+            <React.Fragment key={i}>
+              <div style={{position: 'absolute', left: x - 10, top: railY - 4, width: 20, height: 44, borderRadius: '0 0 10px 10px', border: `5px solid ${T.dark}`, borderTop: 'none'}} />
+              {it.t >= 0 && (
+                <div style={{position: 'absolute', left: x, top: railY + 34, width: 0, height: 0, transform: `translateY(${drop}px) rotate(${sw}deg)`, transformOrigin: '0 0'}}>
+                  {/* the key hangs bow-up: drawn along +x, turned 90 degrees about the bow */}
+                  <div style={{position: 'absolute', left: 0, top: 0, transform: 'rotate(90deg) scale(0.6)', transformOrigin: '0 0'}}>
+                    <div style={{position: 'absolute', left: -12, top: -130}}><KeyArt id={`kk${i}`} /></div>
+                  </div>
+                  <div style={{position: 'absolute', left: -1, top: 40, width: 2, height: 400, background: hexA(T.ink, 0.4), transform: 'rotate(-10deg)', transformOrigin: '0 0'}} />
+                  <div style={{position: 'absolute', left: -340, top: 420, width: 540, padding: 22, boxSizing: 'border-box', background: '#FCFBF8', borderRadius: 6, transform: 'rotate(-4deg)', boxShadow: '0 22px 40px rgba(40,30,20,0.22), 0 2px 4px rgba(40,30,20,0.18)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
+                    <div style={{position: 'absolute', top: 12, left: '50%', marginLeft: -9, width: 18, height: 18, borderRadius: 9, border: `3px solid ${T.accent}`, boxSizing: 'border-box'}} />
+                    <Img src={staticFile(it.src)} style={{marginTop: 34, width: 496, height: 420, objectFit: 'cover'}} />
+                    <div style={{fontFamily: PLAYFAIR, fontStyle: 'italic', fontWeight: 700, fontSize: 72, color: T.ink, lineHeight: 1.05, textAlign: 'center'}}>{it.label}</div>
+                    <div style={{...TRACKED(22, 0.3), color: T.dark, marginBottom: 8}}>{it.sub}</div>
+                  </div>
+                </div>
+              )}
+            </React.Fragment>
+          );
+        })}
+      </div>
+      <Grain opacity={0.1} />
+    </AbsoluteFill>
+  );
+};
+
+// keyhole: the picture seen through a keyhole on navy, slowly widening; from `open` it opens out to the full frame
+const KeyholeShot: React.FC<{shot: Extract<Shot, {kind: 'keyhole'}>; len: number}> = ({shot, len}) => {
+  const frame = useCurrentFrame();
+  const T = useTheme();
+  const open = shot.open !== undefined ? f(shot.open) - f(shot.at) : Infinity;
+  const grow = frame >= open ? interpolate(frame, [open, open + 14], [1, 14], {...clamp, easing: Easing.bezier(0.6, 0, 0.9, 0.6)}) : 1;
+  const r = interpolate(frame, [0, Math.min(len, open)], [150, 200], clamp) * grow;
+  const cx = W / 2, cy = H * 0.38;
+  // a circle with a flared slot under it, both drawn the same way round so they add up
+  const hole = `M ${cx - r} ${cy} A ${r} ${r} 0 1 1 ${cx + r} ${cy} A ${r} ${r} 0 1 1 ${cx - r} ${cy} Z M ${cx - r * 0.42} ${cy + r * 0.55} L ${cx + r * 0.42} ${cy + r * 0.55} L ${cx + r * 0.78} ${cy + r * 2.6} L ${cx - r * 0.78} ${cy + r * 2.6} Z`;
+  const pic: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${(shot.focusX ?? 0.5) * 100}% 50%`, filter: T.grade, transform: `scale(${interpolate(frame, [0, len], [1.08, 1.0], clamp)})`};
+  return (
+    <AbsoluteFill style={{background: useGround(shot), overflow: 'hidden'}}>
+      <AbsoluteFill style={{clipPath: `path('${hole}')`}}>
+        {shot.video ? <OffthreadVideo src={staticFile(shot.src)} startFrom={shot.startFrom ?? 0} muted style={pic} /> : <Img src={staticFile(shot.src)} style={pic} />}
+      </AbsoluteFill>
+      <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+        <path d={hole} fill="none" stroke={T.accent} strokeOpacity={0.7} strokeWidth={3} />
+      </svg>
+      <Grain opacity={0.12} />
+    </AbsoluteFill>
+  );
+};
+
+// keycut: the teeth of a brass key are cut one per step; the camera starts on the bit and eases back to the whole key
+const KeycutShot: React.FC<{shot: Extract<Shot, {kind: 'keycut'}>; len: number}> = ({shot}) => {
+  const frame = useCurrentFrame();
+  const T = useTheme();
+  const rel = (sec: number) => f(sec) - f(shot.at);
+  const cuts = shot.cuts.map(rel);
+  const cut = KEY_DEPTH.map((_, i) => interpolate(frame, [cuts[i] ?? 1e9, (cuts[i] ?? 1e9) + 5], [0, 1], {...clamp, easing: EXPO_OUT}));
+  const last = cuts[cuts.length - 1] ?? 0;
+  const back = interpolate(frame, [last + 6, last + 26], [0, 1], {...clamp, easing: INOUT});
+  const S = lerp(2.9, 1.6, back);
+  const focusX = lerp(485 + interpolate(frame, [cuts[0] ?? 0, last], [-80, 80], clamp), 300, back);
+  const cur = cuts.reduce((k, c, i) => (frame >= c ? i : k), -1);
+  return (
+    <AbsoluteFill style={{background: useGround(shot), overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: W / 2 - focusX * S, top: H * 0.48 - 20 * S, transform: `scale(${S})`, transformOrigin: '0 0'}}>
+        <div style={{position: 'absolute', left: 0, top: -110}}><KeyArt cut={cut} id="cutkey" /></div>
+      </div>
+      {cur >= 0 && (
+        <div key={cur} style={{position: 'absolute', top: H * 0.74, left: 0, right: 0, display: 'flex', justifyContent: 'center', color: T.paper, ...rise(frame - cuts[cur])}}>
+          <div style={TRACKED(34, 0.36)}>{`${cur + 1} · ${shot.labels[cur] ?? ''}`}</div>
+        </div>
+      )}
+      <Grain opacity={0.12} />
+    </AbsoluteFill>
+  );
+};

@@ -119,7 +119,7 @@ So, for every new video:
    - **Promo reel:** write the script and get it approved as text. Then generate the voice and time it with the kit's `scripts/align-voice.mjs`. See "Promo reel for a business".
 2. **Phrase it**: split at pauses ≥ 0.12 s or punctuation, with at most 6 words per group.
 3. **Cast every group**: mark the hero word and its voice (serif / grotesk / box). Mark showable nouns for b-roll, pivot lines for type cards, and explanations for diagrams. This is a *proposal*; the user decides in step 3b.
-3b. **Ask the user** (see "Ask before you build" below): style questions first, then the scenes. Apply the answers to the timeline.
+3b. **Ask the user** (see "Ask before you build" below): style questions first, then the scenes, then the music and sounds. For anything seen or heard, render the options and send them (`npm run options`), so the user picks by eye and by ear, not from a description. Apply the answers to the timeline.
 4. **Build the timeline** (rules 1–4): word in-points, hero −3 fr, group out-points, cuts, punch-ins every 2–4 sentences.
 5. **Style it** (rules 5–9): pick one caption band and one accent colour for the whole video, and set `texture: 'clean'`. The text entrance is fixed: everything rises from the bottom (rule 10).
 6. **Animate** (rules 10–12) with the values in `references/animation.md` §7 (easing table).
@@ -176,7 +176,18 @@ The user directs the edit. You propose and they choose. Use the AskUserQuestion 
 - Up to 4 questions per call, 2–4 options per question.
 - Put your recommendation first, labelled "(Recommended)".
 - Every question must stand on its own: quote the scene's words and time, because the user may see only the question dialog.
-- Never render before the brief, the style questions and the scenes are settled.
+- Never render the full video before the brief, the concept, the style, the first scene, the music and the sounds are settled.
+
+**Show, don't describe.** Text can't tell the user how a scene moves or how a track sounds, so for anything they see or hear, render the options and send them before asking:
+- **Scenes:** 2–3 versions of the same stretch play side by side in one clip, labelled A, B, C, with the real voice.
+- **Music and sounds:** each version of the same stretch is rendered on its own, with the real voice and its own music or sounds, so they hear it in the mix.
+
+How:
+1. List the sets in `src/choices.ts`. A set has an `id`, a `title`, a `kind` (`'look'` or `'sound'`), the stretch (`from`, `to` in seconds), and the `options`. Each option is a label and a copy of the edit with one thing changed: `withShot(edit, i, shot)` swaps a scene, and `variant(edit, {music})` swaps a field.
+2. Run `npm run options -- out/options [<id> …]`. It writes `<id>.mp4` and `<id>.jpg` for a look set, and `<id>-A.mp4`, `<id>-B.mp4` … for a sound set.
+3. Send the files with SendUserFile, in the same turn as the question.
+4. Ask with AskUserQuestion. The options are "A: …", "B: …", "C: …", in the same order and with the same labels as the clip.
+5. Apply the pick, then move on to the next set.
 
 ### Round 0: the brief (once per video)
 
@@ -217,15 +228,17 @@ Never offer a concept that reuses the opener, the closer or the structure of the
 | How fast should it feel? | **Calm premium**: 1.5–2.5 s shots, long talking-head stretches · **Punchy**: 0.8–1.5 s shots, more b-roll |
 | Main picture between b-roll? | **Real person**: the speaker's footage · **Dark canvas**: voice-over essay look · **Bright paper cards** · for a promo, **the client's own photos** (recommended there) |
 | Accent colour? | **Electric blue #0A4CF5** · Brand colour (user types it in Other). For a client promo, recommend the brand palette taken from their site. |
-| Music? | 2–3 named tracks · No music (see "Sound") |
 
-Don't ask about the text entrance: it always rises from the bottom (rule 10).
+Don't ask about the text entrance: it always rises from the bottom (rule 10). Music isn't asked here; it's picked by ear in Round 3.
 
 ### Round 2: scenes
 
-First ask *how* they want to decide (one question):
+Once the script is approved and the voice is timed, build the first scene (the hook) in **three versions** from the concept. Render them side by side (`kind: 'look'`), send the clip and its still, and ask which one. The hook decides how the whole reel feels, so it is always shown, never just described.
+
+Then ask *how* they want to decide the rest (one question):
 - **"Show me the plan, I'll change what I want" (Recommended for videos over 30 s).** List every scene in chat as a numbered table: time, words, hero, voice, picture. Then ask which scene numbers they want to change, and run per-scene questions only for those.
-- **"Ask me scene by scene."** Use one AskUserQuestion call per scene, at most 3 questions per call (below). For long videos, group 2 scenes per call (4 questions max).
+- **"Ask me scene by scene."** For each scene, render its 2–3 versions side by side, send the clip, and ask. You can put up to 4 scenes in one AskUserQuestion call, but each one must have its own clip.
+- For scenes in the plan table that the user wants to change, render the versions the same way.
 
 **Per-scene questions.** Name the scene in the question, e.g. *Scene 3 (0:03–0:04), "is seeing his father"*.
 
@@ -234,9 +247,15 @@ First ask *how* they want to decide (one question):
 | What picture for this scene? | **Real footage of exactly what's said**: name the clip you found, e.g. "lightning storm over Colorado, night" · **The speaker** on camera · **Data graphic**, only if the line has a number or trend · **Painting**, only for history or abstract ideas. For a promo, offer **a scene type with the client's photo or facts**, e.g. "a line of 25 dots, one per year, the camera riding it". |
 | Which word is the hero, and in what style? | your pick, e.g. **"father", italic serif** · the same word in heavy sans · another word in an accent box |
 
-**Option previews.** When the tool supports `preview`, show the option's look in a short text mock, e.g. `[painting: father & son, dimmed]  is seeing his / FATHER ←`. When a choice is hard to imagine, render 1–2 stills of the options (`npx remotion still … --frame=N`) and show them before asking.
+**Option previews.** In AskUserQuestion, the `preview` of each option repeats what's in the clip (the label, the picture, the hero word), so the dialog makes sense next to the video. A text mock alone is only for choices with nothing to see, such as which word is the hero.
 
 **Defaults when the user skips.** Use the recommended option, and say in one line which scenes were defaulted.
+
+### Round 3: music and sounds (by ear)
+
+1. **Music.** Find 3 candidate tracks that fit "Sound" below: slow, sparse, cinematic, licensed for client work. Put them in `public/<project>/music/`. Make a `kind: 'sound'` set over the first 12–15 s, one option per track (`variant(edit, {music: {src, volume, loop}})`), plus "No music". Set each track's `volume` so its average sits about 12–15 dB under the voice, the same rule as the final mix. Render, send the clips, and ask which one.
+2. **Sounds** (only when the plan has camera scenes). Make a sound set over one camera scene: camera shutters / a soft click only / silent. Render, send, and ask. Never offer whooshes, risers or hits (see "Sound").
+3. Apply the picks to the edit. Only then render the full video.
 
 ### What each picture option means (all supported by the renderer)
 
@@ -322,7 +341,7 @@ Measured on the references: 22 of 23 have a **continuous music bed**. Their quie
   - Free Music Archive, Pixabay Music.
   - Credit CC BY tracks in the post caption.
   - Epidemic Sound, including its sounds in Higgsfield: client and brand work needs an Epidemic Pro plan or above, because Creator covers only non-commercial use. Check the licence before a client's reel goes out.
-- **Ask in Round 1:** add "Music?" to the style questions. Offer 2–3 named tracks plus "no music". Offer camera sounds only when the plan has camera scenes, and never offer whooshes.
+- **Pick by ear in Round 3:** render the voice over 3 candidate tracks plus "no music", and let the user listen and choose. Offer camera sounds only when the plan has camera scenes, also by ear, and never offer whooshes.
 
 ## Sourcing images and b-roll online
 

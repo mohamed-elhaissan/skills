@@ -19,11 +19,12 @@ A Remotion 4 project that draws a 1080×1920, 30 fps reel from one `Edit` object
    - **Talking head:** transcribe with Whisper word timestamps into `src/<project>_words.ts`.
    - **Promo reel:** write the approved script one phrase per line in `src/<project>_phrases.txt`, then run `npm run voice -- <project>/voice/<take>.wav src/<project>_phrases.txt src/<project>_words.ts`.
 4. Write `src/<project>.ts`, exporting an `Edit`, and register it as a `<Composition>` in `src/Root.tsx`. Use the examples below only to see how an edit is written. **Don't copy one's structure or scenes:** the Luxury Residence reel was Holmquist with new photos, and the user rejected it as "the same video". Build at least two new scene types for the client in `src/Reel.tsx` (see `../../SKILL.md`, "Every video is its own film").
-5. Check variety: `npm run variety -- src/<project>.ts`. It compares the edit with every edit in `past-edits.json` and must pass before you render.
-6. Check stills: `npm run stills -- <CompositionId> out/stills <frame> <frame> …`, one frame per scene.
-7. Render: `npm run render -- <CompositionId> out/<project>.mp4`.
-8. Check the peak: `node_modules/@remotion/compositor-*/ffmpeg -i out/<project>.mp4 -af volumedetect -f null -` should print `max_volume` at −1 dB or below. If it's higher, lower `gain` on the edit.
-9. After delivery, add the edit to `past-edits.json`: name, date, client, structure, hook, motif, palette, the shot kinds in order, and the ending.
+5. Show the user options: list the choices (the first scene in 3 versions, 3 music tracks, the camera sounds) in `src/choices.ts`, then run `npm run options -- out/options`. Look sets come out side by side, labelled A/B/C; sound sets come out as one clip per version. Send them and let the user pick. Then apply the picks.
+6. Check variety: `npm run variety -- src/<project>.ts`. It compares the edit with every edit in `past-edits.json` and must pass before you render.
+7. Check stills: `npm run stills -- <CompositionId> out/stills <frame> <frame> …`, one frame per scene.
+8. Render: `npm run render -- <CompositionId> out/<project>.mp4`.
+9. Check the peak: `node_modules/@remotion/compositor-*/ffmpeg -i out/<project>.mp4 -af volumedetect -f null -` should print `max_volume` at −1 dB or below. If it's higher, lower `gain` on the edit.
+10. After delivery, add the edit to `past-edits.json`: name, date, client, structure, hook, motif, palette, the shot kinds in order, and the ending.
 
 To see a folder of photos at once, list them in `src/Sheet.tsx` and run `npm run sheet`.
 

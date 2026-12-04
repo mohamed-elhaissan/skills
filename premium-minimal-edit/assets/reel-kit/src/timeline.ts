@@ -20,7 +20,8 @@ export const C = {
 
 // colour theme per edit: accent = marker box + cards (light/dark = its gradient stops); black = canvas; paper/ink = light cards.
 // grade = CSS filter on still photos (default dims them so white type reads).
-export type Theme = {accent: string; light: string; dark: string; black: string; paper: string; ink: string; grade?: string};
+// paperHero = the serif hero's colour on light grounds (default: accent); set it when the accent is too pale to read on paper
+export type Theme = {accent: string; light: string; dark: string; black: string; paper: string; ink: string; grade?: string; paperHero?: string};
 export const BLUE: Theme = {accent: '#0A4CF5', light: '#3D74FF', dark: '#0737C0', black: '#060614', paper: '#FAF8FC', ink: '#111111'};
 
 export type Voice = 'grotesk' | 'serif' | 'box';
@@ -99,9 +100,21 @@ export type Shot = {at: number; captionY?: number; ink?: boolean} & (
   // x/y = which point of the photo (0-1) sits in the middle of the swatch, zoom = how many swatch-widths wide the
   // whole photo is drawn, ar = the photo's width / height
   | {kind: 'swatches'; items: {src: string; ar: number; x: number; y: number; zoom: number; label: string; at: number; room?: boolean}[]}
+  // --- built for Luxury Residence (2026-12-04, concept "The key") ---
+  // a closed double door; the camera pushes in on the brass keyhole, a key flies in and lands at keyAt (s), turns at
+  // turnAt (s), and the doors swing open at openAt (s) onto src (a photo, or a clip with video: true)
+  | {kind: 'door'; src: string; video?: boolean; startFrom?: number; keyAt: number; turnAt: number; openAt: number; focusX?: number}
+  // key rail on a porcelain wall: each key drops onto its hook at `at` (s) and swings to rest, with a paper tag of the
+  // place (photo, name, small line); the camera glides from key to key. One item + zoom > 1 = a close single key
+  | {kind: 'keys'; items: {src: string; label: string; sub: string; at: number}[]; zoom?: number}
+  // the picture seen through a keyhole on navy, the hole slowly widening; from open (s) it opens out to full frame
+  | {kind: 'keyhole'; src: string; video?: boolean; startFrom?: number; open?: number; focusX?: number}
+  // a big brass key whose teeth are cut one by one, one per step; cuts = when each tooth is cut (s), labels = the step
+  // names (shown one at a time under the key); the camera starts on the bit and eases back to the whole key
+  | {kind: 'keycut'; cuts: number[]; labels: string[]}
 );
 // shots drawn on a light ground: captions switch to ink, the vignette turns into a faint warm edge
-export const LIGHT_KINDS = new Set<Shot['kind']>(['paper', 'passport', 'route', 'clients', 'swatches']);
+export const LIGHT_KINDS = new Set<Shot['kind']>(['paper', 'passport', 'route', 'clients', 'swatches', 'keys']);
 export const isLight = (shot: Shot) => LIGHT_KINDS.has(shot.kind) || !!shot.ink;
 
 // location stamp: city name flips in letter by letter like a departures board, a second line types on
