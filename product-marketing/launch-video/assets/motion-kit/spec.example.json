@@ -1,0 +1,29 @@
+{
+  "format": "16:9",
+  "brand": { "name": "Tallybook", "url": "tallybook.app" },
+  "theme": { "canvas": "sky", "accent": "#1E8FE1", "hero": "grotesk", "texture": "clean" },
+  "beats": [
+    { "type": "text", "dur": 1.6, "text": "Let me guess…" },
+    { "type": "chaos", "dur": 2.6, "text": "*Invoices* everywhere", "items": ["Studio Nord: Where's the invoice for March?", "Bank: Payment received €1,200", "Lena: Can you resend the PDF?", "Calendar: Taxes due in 6 days", "Accounting: Missing receipt #482", "Marco: Paid! Which account?", "Mail: 3 unpaid invoices", "Drive: invoice_final_v3.pdf"] },
+    { "type": "text", "dur": 2.2, "text": "Just to get *paid on time*", "keep": "paid on time" },
+    { "type": "ui", "dur": 2.0, "cards": [{ "kind": "toast", "tone": "error", "text": "Invoice #1043 is 21 days overdue" }] },
+    { "type": "reveal", "dur": 2.4, "lead": "Meet" },
+    { "type": "cards", "dur": 3.2, "items": [
+      { "word": "Quotes.", "card": { "kind": "note", "title": "Quote for Studio Nord", "lines": ["Brand refresh, 3 rounds", "Delivery: 12 May", "€4,800"], "button": "Send quote" } },
+      { "word": "*Invoices.*", "card": { "kind": "progress", "name": "Invoice #1044", "meta": "Sent to Studio Nord", "to": 1 } },
+      { "word": "Reminders.", "card": { "kind": "checklist", "title": "Automatic follow-ups", "items": ["3 days before due", "On the due date", "7 days late"], "done": 3 } }
+    ] },
+    { "type": "screen", "dur": 3.6, "device": "browser", "callouts": ["Paid in 2 clicks", "Every client in one place"], "mock": { "title": "Invoices", "nav": ["Overview", "Invoices", "Quotes", "Clients", "Taxes"], "rows": ["Studio Nord · €4,800", "Lena Fischer · €950", "Marco Bianchi · €2,300", "Atelier 9 · €1,150"] } },
+    { "type": "type", "dur": 2.6, "caption": "Ask it anything", "text": "who still owes me money?", "icon": "sparkle" },
+    { "type": "list", "dur": 4.0, "items": [
+      { "label": "Quotes", "card": { "kind": "stat", "value": "18", "label": "Quotes sent this month", "trend": "up" } },
+      { "label": "Invoices", "card": { "kind": "stat", "value": "€12,450", "label": "Invoiced in May", "trend": "up" } },
+      { "label": "Reminders", "card": { "kind": "chat", "from": "Studio Nord", "text": "Paid! Thanks for the reminder" } },
+      { "label": "Taxes", "card": { "kind": "toast", "tone": "success", "text": "VAT report ready for Q2" } }
+    ] },
+    { "type": "swap", "dur": 3.0, "text": "Get paid", "words": ["faster.", "easier.", "on time."] },
+    { "type": "counter", "dur": 2.6, "value": 11, "suffix": " days", "label": "sooner, on average" },
+    { "type": "orbit", "dur": 2.8, "items": ["Stripe", "Gmail", "Slack", "Drive", "PayPal", "Xero"], "text": "Works with the tools you *already use*" },
+    { "type": "end", "dur": 3.2, "tagline": "Invoicing that pays you back.", "url": "tallybook.app" }
+  ]
+}
